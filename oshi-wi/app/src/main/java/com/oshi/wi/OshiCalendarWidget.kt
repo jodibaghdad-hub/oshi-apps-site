@@ -7,6 +7,7 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
+import androidx.glance.cornerRadius
 import androidx.glance.LocalSize
 import androidx.glance.background
 import androidx.glance.layout.*
@@ -49,13 +50,13 @@ class OshiCalendarWidget : GlanceAppWidget() {
    Column(GlanceModifier.fillMaxSize().background(ColorProvider(if(show) Color(0xFFF7F6F1).copy(alpha=alpha) else Color.Transparent)).cornerRadius(20.dp).padding(horizontal=12.dp,vertical=10.dp), verticalAlignment=Alignment.CenterVertically, horizontalAlignment=Alignment.CenterHorizontally) {
     Row(GlanceModifier.fillMaxWidth(), verticalAlignment=Alignment.CenterVertically, horizontalAlignment=Alignment.CenterHorizontally) {
      Box(GlanceModifier.width(22.dp).height(1.dp).background(ColorProvider(accent))) {}
-     Text("✧", style=TextStyle(color=ColorProvider(accent),fontSize=FontSize(12.sp)))
-     Text(dateText,style=TextStyle(color=ColorProvider(dateColor),fontSize=FontSize(if(compact) 11.sp else 13.sp),fontWeight=FontWeight.Medium),maxLines=1)
+     Text("✧", style=TextStyle(color=ColorProvider(accent),fontSize=12.sp))
+     Text(dateText,style=TextStyle(color=ColorProvider(dateColor),fontSize=if(compact) 11.sp else 13.sp,fontWeight=FontWeight.Medium),maxLines=1)
      Text("✧",style=TextStyle(color=ColorProvider(accent),fontSize=FontSize(12.sp)))
      Box(GlanceModifier.width(22.dp).height(1.dp).background(ColorProvider(accent))) {}
     }
     Spacer(GlanceModifier.height(8.dp))
-    Text(dayText,style=TextStyle(color=ColorProvider(dayColor),fontSize=FontSize(if(compact) 25.sp else 32.sp),fontWeight=FontWeight.Bold),maxLines=1)
+    Text(dayText,style=TextStyle(color=ColorProvider(dayColor),fontSize=if(compact) 25.sp else 32.sp,fontWeight=FontWeight.Bold),maxLines=1)
    }
   }
  }
