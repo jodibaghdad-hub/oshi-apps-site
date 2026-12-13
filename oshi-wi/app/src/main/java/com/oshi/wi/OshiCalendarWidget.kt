@@ -7,7 +7,6 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
-import androidx.glance.cornerRadius
 import androidx.glance.LocalSize
 import androidx.glance.background
 import androidx.glance.layout.*
@@ -15,7 +14,7 @@ import androidx.glance.text.*
 import androidx.glance.unit.ColorProvider
 import androidx.glance.appwidget.*
 import androidx.glance.appwidget.state.updateAppWidgetState
-import androidx.glance.state.Preferences
+import androidx.datastore.preferences.core.Preferences
 import androidx.glance.state.PreferencesGlanceStateDefinition
 import androidx.glance.currentState
 import androidx.glance.unit.dp
@@ -47,12 +46,12 @@ class OshiCalendarWidget : GlanceAppWidget() {
    val dateText = today.format(DateTimeFormatter.ofPattern("d MMMM yyyy",loc)).arabicDigits()
    val dayText = today.format(DateTimeFormatter.ofPattern("EEEE",loc))
    val compact = LocalSize.current.width.value < 220f
-   Column(GlanceModifier.fillMaxSize().background(ColorProvider(if(show) Color(0xFFF7F6F1).copy(alpha=alpha) else Color.Transparent)).cornerRadius(20.dp).padding(horizontal=12.dp,vertical=10.dp), verticalAlignment=Alignment.CenterVertically, horizontalAlignment=Alignment.CenterHorizontally) {
+   Column(GlanceModifier.fillMaxSize().background(ColorProvider(if(show) Color(0xFFF7F6F1).copy(alpha=alpha) else Color.Transparent)).padding(horizontal=12.dp,vertical=10.dp), verticalAlignment=Alignment.CenterVertically, horizontalAlignment=Alignment.CenterHorizontally) {
     Row(GlanceModifier.fillMaxWidth(), verticalAlignment=Alignment.CenterVertically, horizontalAlignment=Alignment.CenterHorizontally) {
      Box(GlanceModifier.width(22.dp).height(1.dp).background(ColorProvider(accent))) {}
      Text("✧", style=TextStyle(color=ColorProvider(accent),fontSize=12.sp))
      Text(dateText,style=TextStyle(color=ColorProvider(dateColor),fontSize=if(compact) 11.sp else 13.sp,fontWeight=FontWeight.Medium),maxLines=1)
-     Text("✧",style=TextStyle(color=ColorProvider(accent),fontSize=FontSize(12.sp)))
+     Text("✧",style=TextStyle(color=ColorProvider(accent),fontSize=12.sp))
      Box(GlanceModifier.width(22.dp).height(1.dp).background(ColorProvider(accent))) {}
     }
     Spacer(GlanceModifier.height(8.dp))
