@@ -1,0 +1,31 @@
+name: Oshi WI Android Build
+on:
+  push:
+    branches: [oshi-wi-development]
+    paths:
+      - 'oshi-wi/**'
+      - '.github/workflows/oshi-wi-build.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: oshi-wi
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build debug APK
+        run: gradle --no-daemon assembleDebug
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: oshi-wi-debug-apk
+          path: oshi-wi/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
