@@ -18,7 +18,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -57,12 +56,7 @@ class MainActivity:ComponentActivity(){
      PreviewCard(d,day,show,opacity/100f,dayColor,dateColor,daySize,dateSize,fontStyle)
      Spacer(Modifier.height(24.dp))
      SectionTitle("الخط والحجم")
-     Text("نمط الخط",Modifier.fillMaxWidth(),color=Color.DarkGray)
-     Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)){
-      listOf("ليلى ديواني" to 1).forEach{(label,id)->
-       FilterChip(selected=fontStyle==id,onClick={fontStyle=id;save()},label={Text(label)})
-      }
-     }
+     Text("سيُضاف الخط الديواني الخاص بهوية أوشي بعد اعتماده وفحصه.",Modifier.fillMaxWidth(),color=Color.DarkGray,fontSize=13.sp)
      Text("حجم اسم اليوم: ${daySize.toInt()}",Modifier.fillMaxWidth().padding(top=8.dp),color=Color.DarkGray)
      Slider(daySize,{daySize=it;save()},valueRange=22f..46f)
      Text("حجم التاريخ: ${dateSize.toInt()}",Modifier.fillMaxWidth(),color=Color.DarkGray)
@@ -93,7 +87,7 @@ class MainActivity:ComponentActivity(){
  }
 }
 @Composable private fun PreviewCard(date:String,day:String,show:Boolean,alpha:Float,dayColor:Color,dateColor:Color,daySize:Float,dateSize:Float,fontStyle:Int){
- val family=FontFamily(Font(R.font.layla_diwani))
+ val family=FontFamily.Cursive
  Box(Modifier.fillMaxWidth().height(190.dp).background(Color(0xFFE1E7E0),RoundedCornerShape(22.dp)).padding(13.dp),contentAlignment=Alignment.Center){
   Column(Modifier.fillMaxWidth().height(155.dp).clip(RoundedCornerShape(20.dp)).background(if(show) Color.White.copy(alpha=alpha) else Color.Transparent).border(1.dp,Color.White,RoundedCornerShape(20.dp)).padding(12.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.Center){
    Row(verticalAlignment=Alignment.CenterVertically){Box(Modifier.width(20.dp).height(1.dp).background(Color(0xFFB89B5E)));Text("✧  $date  ✧",color=dateColor,fontSize=dateSize.sp,fontFamily=family);Box(Modifier.width(20.dp).height(1.dp).background(Color(0xFFB89B5E)))}
