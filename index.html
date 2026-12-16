@@ -82,7 +82,7 @@ footer{border-top-color:#e8e0ef;color:#93899d}
 #love-meter .love-launch{border:1px solid #dfd0ed;border-radius:12px;padding:10px 24px;background:linear-gradient(135deg,#fff,#f1e7fa);color:#624184;font:inherit;font-size:14px;font-weight:800;box-shadow:0 6px 18px rgba(85,55,115,.10);cursor:pointer;transition:transform .18s,box-shadow .18s}
 #love-meter .love-launch:hover{transform:translateY(-2px);box-shadow:0 9px 22px rgba(85,55,115,.15)}
 #love-meter .love-panel{max-width:900px;margin:14px auto 0;overflow:hidden;opacity:1;transform:translateY(0);transition:opacity .22s ease,transform .22s ease}
-#love-meter .love-panel[hidden]{display:none!important}
+#love-meter .love-panel[hidden],#love-meter .love-panel[style*="display:none"]{display:none!important}
 #love-meter .love-close{grid-area:close;justify-self:end;border:1px solid #e5d9f0;border-radius:9px;padding:5px 10px;background:#f4edf9;color:#624184;font:inherit;font-size:10px;font-weight:700;cursor:pointer}
 #love-meter .love-card{max-width:900px;min-height:0;margin:0 auto;padding:20px 24px;border:1px solid #e5d9f0;border-radius:22px;background:linear-gradient(135deg,#fff 0%,#f7f0fc 55%,#eee4f8 100%);box-shadow:0 14px 34px rgba(85,55,115,.09);display:grid;grid-template-columns:minmax(0,1fr) 190px;grid-template-areas:"close visual" "kicker visual" "title visual" "intro visual" "fields visual" "actions visual" "error visual";column-gap:24px;align-items:center;text-align:center}
 #love-meter .love-kicker{grid-area:kicker;color:#8b68ad;font-size:11px;font-weight:800;letter-spacing:.4px}
@@ -115,14 +115,11 @@ footer{border-top-color:#e8e0ef;color:#93899d}
 <body>
 <header class="wrap"><a class="brand" href="#" aria-label="Oshi Apps"><span class="brand-mark">O</span><span>OSHI <span>APPS</span></span></a><nav><a href="#apps">التطبيقات</a><a href="#about">عن أوشي</a></nav></header>
 <main>
-
-
-<section class="hero wrap"><div><span class="eyebrow">مساحة المنتجات الرقمية</span><h1>أفكارك بمكان واحد.<br><em>مع Oshi aNote.</em></h1><p>مرحباً بك في Oshi Apps؛ الموقع الرسمي لتطبيق أوشي نوت، دفتر ملاحظات مصمم لتسهيل تدوين أفكارك وتنظيمها بتجربة واضحة وعملية.</p></div><div class="hero-art" aria-hidden="true"><div class="orb"><strong>O.</strong></div><span class="float f1">مصممة ببساطة</span><span class="float f2">تجربة عملية · دائماً تتطور</span></div></section>
 <section class="section wrap" id="love-meter" aria-labelledby="love-meter-title">
   <div class="love-launch-wrap">
     <button class="love-launch" id="love-launch" type="button" aria-expanded="false" aria-controls="love-panel">💜 مقياس الحب</button>
   </div>
-  <div class="love-panel" id="love-panel" hidden>
+  <div class="love-panel" id="love-panel" hidden style="display:none">
   <div class="love-card">
     <button class="love-close" id="love-close" type="button" aria-label="إغلاق مقياس الحب">إغلاق ×</button>
     <span class="love-kicker">فقرة ترفيهية خفيفة</span>
@@ -162,6 +159,11 @@ footer{border-top-color:#e8e0ef;color:#93899d}
   </div>
   </div>
 </section>
+
+
+
+<section class="hero wrap"><div><span class="eyebrow">مساحة المنتجات الرقمية</span><h1>أفكارك بمكان واحد.<br><em>مع Oshi aNote.</em></h1><p>مرحباً بك في Oshi Apps؛ الموقع الرسمي لتطبيق أوشي نوت، دفتر ملاحظات مصمم لتسهيل تدوين أفكارك وتنظيمها بتجربة واضحة وعملية.</p></div><div class="hero-art" aria-hidden="true"><div class="orb"><strong>O.</strong></div><span class="float f1">مصممة ببساطة</span><span class="float f2">تجربة عملية · دائماً تتطور</span></div></section>
+
 <section class="section wrap" id="apps"><div class="section-head"><div><span class="eyebrow">اكتشف منتجاتنا</span><h2>تطبيق أوشي نوت</h2><p>التطبيق المتاح على الموقع حالياً.</p></div></div>
 <div class="grid">
 <article class="app"><div class="app-top"><div class="app-icon">aN</div><span class="status">الإصدار 1.4.5 جاهز</span></div><h3>Oshi aNote</h3><p>دفتر ملاحظات عربي يعمل محلياً على جهازك. إنشاء وتعديل الملاحظات، ألوان لكل ملاحظة، تثبيت ومفضلة، أرشفة واسترجاع وحذف، تنسيق للنصوص والقوائم والجداول، بحث ونسخ احتياطي واستعادة للبيانات.</p><a class="app-action" href="downloads/oshi-anote-v1.4.5.apk?v=1.4.5" download>تنزيل الإصدار 1.4.5 <span class="arrow">←</span></a></article>
@@ -189,13 +191,16 @@ footer{border-top-color:#e8e0ef;color:#93899d}
   const panel = document.getElementById('love-panel');
   const close = document.getElementById('love-close');
   if(!first || !second || !calculate || !reset || !result || !percent || !message || !error || !water || !launch || !panel || !close) return;
+  function showLovePanel(show){
+    panel.hidden = !show;
+    panel.style.display = show ? 'block' : 'none';
+    launch.setAttribute('aria-expanded', show ? 'true' : 'false');
+  }
   launch.addEventListener('click', function(){
-    panel.hidden = false;
-    launch.setAttribute('aria-expanded','true');
+    showLovePanel(panel.hidden || panel.style.display === 'none');
   });
   close.addEventListener('click', function(){
-    panel.hidden = true;
-    launch.setAttribute('aria-expanded','false');
+    showLovePanel(false);
   });
   const descriptions = [
     [25, 'بداية لطيفة، وكل شيء يبدأ بالتعارف الجميل 💜'],
