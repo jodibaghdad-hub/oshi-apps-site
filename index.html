@@ -77,45 +77,39 @@ footer{border-top-color:#e8e0ef;color:#93899d}
 
 
 /* Oshi Apps — Love Meter (isolated addition) */
-#love-meter{padding:4px 0 48px}
-#love-meter .love-card{max-width:620px;margin:0 auto;padding:18px clamp(16px,3vw,24px);border:1px solid #e5d9f0;border-radius:22px;background:linear-gradient(135deg,#fff 0%,#f7f0fc 55%,#eee4f8 100%);box-shadow:0 14px 34px rgba(85,55,115,.09);text-align:center}
-#love-meter .love-kicker{color:#8b68ad;font-size:11px;font-weight:800;letter-spacing:.4px}
-#love-meter h2{margin:4px 0;font-size:clamp(21px,3.5vw,26px);color:#4d3567}
-#love-meter .love-intro{margin:0 auto 13px;color:#82748f;font-size:13px}
-#love-meter .love-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:right}
-#love-meter label{display:block;margin-bottom:4px;color:#655276;font-size:12px;font-weight:700}
-#love-meter input{width:100%;min-width:0;padding:9px 12px;border:1px solid #dfd2eb;border-radius:12px;background:#fff;color:#342541;font:inherit;font-size:13px;outline:none}
+#love-meter.section{padding:12px 0 20px}
+#love-meter .love-card{max-width:310px;min-height:0;margin:0 auto;padding:13px 14px;border:1px solid #e5d9f0;border-radius:22px;background:linear-gradient(135deg,#fff 0%,#f7f0fc 55%,#eee4f8 100%);box-shadow:0 14px 34px rgba(85,55,115,.09);text-align:center}
+#love-meter .love-kicker{color:#8b68ad;font-size:10px;font-weight:800;letter-spacing:.4px}
+#love-meter h2{margin:3px 0;font-size:20px;color:#4d3567}
+#love-meter .love-intro{margin:0 auto 9px;color:#82748f;font-size:11px}
+#love-meter .love-fields{display:grid;grid-template-columns:1fr 1fr;gap:7px;text-align:right}
+#love-meter label{display:block;margin-bottom:3px;color:#655276;font-size:10px;font-weight:700}
+#love-meter input{width:100%;min-width:0;padding:8px 8px;border:1px solid #dfd2eb;border-radius:10px;background:#fff;color:#342541;font:inherit;font-size:11px;outline:none}
 #love-meter input:focus{border-color:#9068b6;box-shadow:0 0 0 3px #9068b61c}
-#love-meter .love-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px}
-#love-meter button{border:0;border-radius:12px;padding:9px 18px;font:inherit;font-size:13px;font-weight:800;cursor:pointer;transition:transform .15s,filter .15s}
+#love-meter .love-actions{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin-top:9px}
+#love-meter button{border:0;border-radius:10px;padding:7px 13px;font:inherit;font-size:11px;font-weight:800;cursor:pointer;transition:transform .15s,filter .15s}
 #love-meter button:hover{transform:translateY(-1px);filter:brightness(1.04)}
 #love-meter .love-calc{background:linear-gradient(135deg,#8b62b4,#624184);color:#fff;box-shadow:0 7px 16px #62418425}
 #love-meter .love-reset{background:#eee5f7;color:#624184}
-#love-meter .love-result{margin-top:14px;padding:12px 8px 2px;border-top:1px solid #e8def0;display:flex;align-items:center;justify-content:center;gap:15px}
+#love-meter .love-result{margin-top:9px;padding:8px 4px 0;border-top:1px solid #e8def0;display:flex;align-items:center;justify-content:center;gap:9px}
 #love-meter .love-result[hidden]{display:none}
-#love-meter .love-heart{width:clamp(82px,17vw,112px);height:auto;flex:0 0 auto;overflow:visible}
+#love-meter .love-heart{width:64px;height:auto;flex:0 0 auto;overflow:visible}
 #love-meter .love-water{transition:transform 1.15s cubic-bezier(.2,.75,.25,1)}
 #love-meter .love-wave{animation:love-wave-drift 3.2s linear infinite}
 #love-meter .love-wave.back{animation-duration:4.4s;animation-direction:reverse;opacity:.55}
 @keyframes love-wave-drift{from{transform:translateX(0)}to{transform:translateX(-120px)}}
 #love-meter .love-result-copy{min-width:0;text-align:center}
-#love-meter .love-percent{font-size:clamp(34px,7vw,48px);line-height:1.05;font-weight:900;color:#704b96}
+#love-meter .love-percent{font-size:30px;line-height:1.05;font-weight:900;color:#704b96}
 #love-meter .love-message{margin:5px 0;color:#5c476f;font-size:13px;font-weight:800}
 #love-meter .love-note{margin:7px 0 0;color:#9689a2;font-size:10px}
 #love-meter .love-error{margin:9px 0 0;color:#a33e69;font-size:12px}
-@media(max-width:520px){#love-meter .love-fields{grid-template-columns:1fr 1fr;gap:8px}#love-meter .love-card{border-radius:18px;padding:13px 12px}#love-meter .love-intro{margin-bottom:9px}#love-meter label{font-size:11px}#love-meter input{padding:8px 9px;font-size:12px}#love-meter .love-actions{margin-top:9px}#love-meter button{padding:8px 14px;font-size:12px}#love-meter .love-result{gap:10px}#love-meter .love-heart{width:76px}}
+@media(max-width:520px){#love-meter.section{padding:9px 0 15px}#love-meter .love-card{max-width:300px;border-radius:16px;padding:12px 11px}#love-meter .love-result{gap:8px}#love-meter .love-heart{width:58px}}
 
 </style>
 </head>
 <body>
 <header class="wrap"><a class="brand" href="#" aria-label="Oshi Apps"><span class="brand-mark">O</span><span>OSHI <span>APPS</span></span></a><nav><a href="#apps">التطبيقات</a><a href="#about">عن أوشي</a></nav></header>
 <main>
-<section class="hero wrap"><div><span class="eyebrow">مساحة المنتجات الرقمية</span><h1>أفكارك بمكان واحد.<br><em>مع Oshi aNote.</em></h1><p>مرحباً بك في Oshi Apps؛ الموقع الرسمي لتطبيق أوشي نوت، دفتر ملاحظات مصمم لتسهيل تدوين أفكارك وتنظيمها بتجربة واضحة وعملية.</p></div><div class="hero-art" aria-hidden="true"><div class="orb"><strong>O.</strong></div><span class="float f1">مصممة ببساطة</span><span class="float f2">تجربة عملية · دائماً تتطور</span></div></section>
-<section class="section wrap" id="apps"><div class="section-head"><div><span class="eyebrow">اكتشف منتجاتنا</span><h2>تطبيق أوشي نوت</h2><p>التطبيق المتاح على الموقع حالياً.</p></div></div>
-<div class="grid">
-<article class="app"><div class="app-top"><div class="app-icon">aN</div><span class="status">الإصدار 1.4.5 جاهز</span></div><h3>Oshi aNote</h3><p>دفتر ملاحظات عربي يعمل محلياً على جهازك. إنشاء وتعديل الملاحظات، ألوان لكل ملاحظة، تثبيت ومفضلة، أرشفة واسترجاع وحذف، تنسيق للنصوص والقوائم والجداول، بحث ونسخ احتياطي واستعادة للبيانات.</p><a class="app-action" href="downloads/oshi-anote-v1.4.5.apk?v=1.4.5" download>تنزيل الإصدار 1.4.5 <span class="arrow">←</span></a></article>
-</div><p class="note">التطبيق المتاح حالياً هو Oshi aNote، وسيتم نشر تحديثاته هنا بعد اعتماد كل إصدار والتحقق منه.</p></section>
-
 <section class="section wrap" id="love-meter" aria-labelledby="love-meter-title">
   <div class="love-card">
     <span class="love-kicker">فقرة ترفيهية خفيفة</span>
@@ -154,6 +148,14 @@ footer{border-top-color:#e8e0ef;color:#93899d}
     <p class="love-error" id="love-error" role="alert" hidden>يرجى كتابة الاسمين أولاً.</p>
   </div>
 </section>
+
+<section class="hero wrap"><div><span class="eyebrow">مساحة المنتجات الرقمية</span><h1>أفكارك بمكان واحد.<br><em>مع Oshi aNote.</em></h1><p>مرحباً بك في Oshi Apps؛ الموقع الرسمي لتطبيق أوشي نوت، دفتر ملاحظات مصمم لتسهيل تدوين أفكارك وتنظيمها بتجربة واضحة وعملية.</p></div><div class="hero-art" aria-hidden="true"><div class="orb"><strong>O.</strong></div><span class="float f1">مصممة ببساطة</span><span class="float f2">تجربة عملية · دائماً تتطور</span></div></section>
+<section class="section wrap" id="apps"><div class="section-head"><div><span class="eyebrow">اكتشف منتجاتنا</span><h2>تطبيق أوشي نوت</h2><p>التطبيق المتاح على الموقع حالياً.</p></div></div>
+<div class="grid">
+<article class="app"><div class="app-top"><div class="app-icon">aN</div><span class="status">الإصدار 1.4.5 جاهز</span></div><h3>Oshi aNote</h3><p>دفتر ملاحظات عربي يعمل محلياً على جهازك. إنشاء وتعديل الملاحظات، ألوان لكل ملاحظة، تثبيت ومفضلة، أرشفة واسترجاع وحذف، تنسيق للنصوص والقوائم والجداول، بحث ونسخ احتياطي واستعادة للبيانات.</p><a class="app-action" href="downloads/oshi-anote-v1.4.5.apk?v=1.4.5" download>تنزيل الإصدار 1.4.5 <span class="arrow">←</span></a></article>
+</div><p class="note">التطبيق المتاح حالياً هو Oshi aNote، وسيتم نشر تحديثاته هنا بعد اعتماد كل إصدار والتحقق منه.</p></section>
+
+
 
 <section class="about wrap" id="about"><div><h2>عن Oshi Apps</h2><p>Oshi aNote تطبيق لتدوين الملاحظات وتنظيمها، بتصميم هادئ وتجربة استخدام سهلة. تُنشر تحديثاته عبر هذه الصفحة.</p></div><span class="about-mark">إعداد وتطوير · عمر حسن</span></section>
 </main>
