@@ -80,7 +80,24 @@ footer{border-top-color:#e8e0ef;color:#93899d}
 #love-meter.section{padding:18px 0 22px}
 #love-meter .love-launch-wrap{display:flex;justify-content:center}
 #love-meter .love-launch{border:1px solid #dfd0ed;border-radius:12px;padding:10px 24px;background:linear-gradient(135deg,#fff,#f1e7fa);color:#624184;font:inherit;font-size:14px;font-weight:800;box-shadow:0 6px 18px rgba(85,55,115,.10);cursor:pointer;transition:transform .18s,box-shadow .18s}
-#love-meter .love-launch:hover{transform:translateY(-2px);box-shadow:0 9px 22px rgba(85,55,115,.15)}
+#love-meter .love-launch:hover,#love-meter .age-launch:hover{transform:translateY(-2px);box-shadow:0 9px 22px rgba(85,55,115,.15)}
+#love-meter .age-launch{border:1px solid #dfd0ed;border-radius:12px;padding:10px 24px;background:linear-gradient(135deg,#fff,#f1e7fa);color:#624184;font:inherit;font-size:14px;font-weight:800;box-shadow:0 6px 18px rgba(85,55,115,.10);cursor:pointer;transition:transform .18s,box-shadow .18s}
+#love-meter .love-launch-wrap{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+#age-calculator.section{padding:0 0 18px}
+#age-calculator .age-panel[hidden],#age-calculator .age-panel[style*="display:none"]{display:none!important}
+#age-calculator .age-panel{max-width:560px;margin:0 auto}
+#age-calculator .age-card{position:relative;padding:20px 22px;border:1px solid #e5d9f0;border-radius:20px;background:linear-gradient(135deg,#fff 0%,#f7f0fc 55%,#eee4f8 100%);box-shadow:0 14px 34px rgba(85,55,115,.09);text-align:center;color:#4d3567}
+#age-calculator h2{margin:0 0 14px;font-size:21px}
+#age-calculator label{display:block;margin-bottom:6px;text-align:right;color:#655276;font-size:12px;font-weight:700}
+#age-calculator input{width:100%;padding:10px 12px;border:1px solid #dfd2eb;border-radius:11px;background:#fff;color:#342541;font:inherit;font-size:13px}
+#age-calculator .age-close{position:absolute;top:10px;left:10px;border:1px solid #e5d9f0;border-radius:9px;padding:5px 10px;background:#f4edf9;color:#624184;font:inherit;font-size:10px;cursor:pointer}
+#age-calculator .age-actions{display:flex;justify-content:center;gap:8px;margin-top:12px}
+#age-calculator .age-actions button{border:0;border-radius:10px;padding:8px 17px;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+#age-calculator .age-calculate{background:linear-gradient(135deg,#8b62b4,#624184);color:#fff}
+#age-calculator .age-reset{background:#eee5f7;color:#624184}
+#age-calculator .age-result{margin-top:14px;padding-top:10px;border-top:1px solid #e8def0;color:#5c476f;font-size:13px;font-weight:700}
+#age-calculator .age-result p{margin:6px 0}
+#age-calculator .age-error{margin:10px 0 0;color:#a33e69;font-size:12px}
 #love-meter .love-panel{max-width:900px;margin:14px auto 0;overflow:hidden;opacity:1;transform:translateY(0);transition:opacity .22s ease,transform .22s ease}
 #love-meter .love-panel[hidden],#love-meter .love-panel[style*="display:none"]{display:none!important}
 #love-meter .love-close{grid-area:close;justify-self:end;border:1px solid #e5d9f0;border-radius:9px;padding:5px 10px;background:#f4edf9;color:#624184;font:inherit;font-size:10px;font-weight:700;cursor:pointer}
@@ -108,7 +125,7 @@ footer{border-top-color:#e8e0ef;color:#93899d}
 #love-meter .love-message{margin:5px 0;color:#5c476f;font-size:13px;font-weight:800}
 #love-meter .love-note{margin:7px 0 0;color:#9689a2;font-size:10px;line-height:1.6}
 #love-meter .love-error{margin:9px 0 0;color:#a33e69;font-size:12px}
-@media(max-width:600px){#love-meter.section{padding:12px 0 16px}#love-meter .love-panel{margin-top:10px}#love-meter .love-card{max-width:100%;border-radius:18px;padding:13px 11px;grid-template-columns:minmax(0,1fr) 105px;column-gap:10px}#love-meter .love-heart{width:82px}#love-meter .love-fields{gap:7px}#love-meter input{padding:9px 7px;font-size:11px}#love-meter .love-card button{padding:8px 11px;font-size:11px}#love-meter .love-note{font-size:9px}#love-meter .love-launch{padding:9px 20px;font-size:13px}}
+@media(max-width:600px){#love-meter.section{padding:12px 0 16px}#love-meter .love-panel{margin-top:10px}#love-meter .love-card{max-width:100%;border-radius:18px;padding:13px 11px;grid-template-columns:minmax(0,1fr) 105px;column-gap:10px}#love-meter .love-heart{width:82px}#love-meter .love-fields{gap:7px}#love-meter input{padding:9px 7px;font-size:11px}#love-meter .love-card button{padding:8px 11px;font-size:11px}#love-meter .love-note{font-size:9px}#love-meter .love-launch,#love-meter .age-launch{padding:9px 20px;font-size:13px}#age-calculator .age-card{padding:17px 12px}}
 
 </style>
 </head>
@@ -118,6 +135,7 @@ footer{border-top-color:#e8e0ef;color:#93899d}
 <section class="section wrap" id="love-meter" aria-labelledby="love-meter-title">
   <div class="love-launch-wrap">
     <button class="love-launch" id="love-launch" type="button" aria-expanded="false" aria-controls="love-panel">💜 مقياس الحب</button>
+    <button class="age-launch" id="age-launch" type="button" aria-expanded="false" aria-controls="age-panel">احسب عمرك</button>
   </div>
   <div class="love-panel" id="love-panel" hidden style="display:none">
   <div class="love-card">
@@ -160,6 +178,26 @@ footer{border-top-color:#e8e0ef;color:#93899d}
   </div>
 </section>
 
+<section class="section wrap" id="age-calculator" aria-label="حاسبة العمر">
+  <div class="age-panel" id="age-panel" hidden style="display:none">
+    <div class="age-card">
+      <button class="age-close" id="age-close" type="button" aria-label="إغلاق حاسبة العمر">إغلاق ×</button>
+      <h2>احسب عمرك</h2>
+      <label for="age-birthdate">تاريخ الميلاد</label>
+      <input id="age-birthdate" type="date" autocomplete="bday">
+      <div class="age-actions">
+        <button class="age-calculate" id="age-calculate" type="button">احسب</button>
+        <button class="age-reset" id="age-reset" type="button">إعادة</button>
+      </div>
+      <p class="age-error" id="age-error" role="alert" hidden>يرجى اختيار تاريخ ميلاد صحيح.</p>
+      <div class="age-result" id="age-result" aria-live="polite" hidden>
+        <p id="age-lived"></p><p id="age-next"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
 
 
 <section class="hero wrap"><div><span class="eyebrow">مساحة المنتجات الرقمية</span><h1>أفكارك بمكان واحد.<br><em>مع Oshi aNote.</em></h1><p>مرحباً بك في Oshi Apps؛ الموقع الرسمي لتطبيق أوشي نوت، دفتر ملاحظات مصمم لتسهيل تدوين أفكارك وتنظيمها بتجربة واضحة وعملية.</p></div><div class="hero-art" aria-hidden="true"><div class="orb"><strong>O.</strong></div><span class="float f1">مصممة ببساطة</span><span class="float f2">تجربة عملية · دائماً تتطور</span></div></section>
@@ -190,7 +228,12 @@ footer{border-top-color:#e8e0ef;color:#93899d}
   const launch = document.getElementById('love-launch');
   const panel = document.getElementById('love-panel');
   const close = document.getElementById('love-close');
-  if(!first || !second || !calculate || !reset || !result || !percent || !message || !error || !water || !launch || !panel || !close) return;
+  const ageLaunch = document.getElementById('age-launch'), agePanel = document.getElementById('age-panel');
+  const ageClose = document.getElementById('age-close'), ageDate = document.getElementById('age-birthdate');
+  const ageCalculate = document.getElementById('age-calculate'), ageReset = document.getElementById('age-reset');
+  const ageError = document.getElementById('age-error'), ageResult = document.getElementById('age-result');
+  const ageLived = document.getElementById('age-lived'), ageNext = document.getElementById('age-next');
+  if(!first || !second || !calculate || !reset || !result || !percent || !message || !error || !water || !launch || !panel || !close || !ageLaunch || !agePanel || !ageClose || !ageDate || !ageCalculate || !ageReset || !ageError || !ageResult || !ageLived || !ageNext) return;
   function showLovePanel(show){
     panel.hidden = !show;
     panel.style.display = show ? 'block' : 'none';
@@ -199,9 +242,36 @@ footer{border-top-color:#e8e0ef;color:#93899d}
   launch.addEventListener('click', function(){
     showLovePanel(panel.hidden || panel.style.display === 'none');
   });
-  close.addEventListener('click', function(){
+  close.addEventListener('click', function(){ showLovePanel(false); });
+  function showAgePanel(show){
+    agePanel.hidden = !show;
+    agePanel.style.display = show ? 'block' : 'none';
+    ageLaunch.setAttribute('aria-expanded', show ? 'true' : 'false');
+  }
+  ageLaunch.addEventListener('click', function(){
     showLovePanel(false);
+    showAgePanel(agePanel.hidden || agePanel.style.display === 'none');
   });
+  ageClose.addEventListener('click', function(){ showAgePanel(false); });
+  function localDate(value){ const p=value.split('-').map(Number); return new Date(p[0],p[1]-1,p[2]); }
+  ageCalculate.addEventListener('click', function(){
+    const birth=localDate(ageDate.value), today=new Date(); today.setHours(0,0,0,0);
+    if(!ageDate.value || Number.isNaN(birth.getTime()) || birth>today){ageError.hidden=false;ageResult.hidden=true;return;}
+    ageError.hidden=true;
+    let years=today.getFullYear()-birth.getFullYear();
+    const thisYearBirthday=new Date(today.getFullYear(),birth.getMonth(),birth.getDate());
+    if(thisYearBirthday>today) years--;
+    let cursor=new Date(birth.getFullYear()+years,birth.getMonth(),birth.getDate()), months=0;
+    while(months<11){const candidate=new Date(cursor.getFullYear(),cursor.getMonth()+1,birth.getDate());if(candidate>today)break;cursor=candidate;months++;}
+    const days=Math.floor((today-cursor)/86400000);
+    let nextBirthday=new Date(today.getFullYear(),birth.getMonth(),birth.getDate());
+    if(nextBirthday<=today)nextBirthday=new Date(today.getFullYear()+1,birth.getMonth(),birth.getDate());
+    const daysLeft=Math.ceil((nextBirthday-today)/86400000);
+    ageLived.textContent='عمرك: '+years+' سنة، و'+months+' شهر، و'+days+' يوم.';
+    ageNext.textContent='الأيام المتبقية لعيد ميلادك القادم: '+daysLeft+' يوم.';
+    ageResult.hidden=false;
+  });
+  ageReset.addEventListener('click',function(){ageDate.value='';ageError.hidden=true;ageResult.hidden=true;});
   const descriptions = [
     [25, 'بداية لطيفة، وكل شيء يبدأ بالتعارف الجميل 💜'],
     [45, 'مساحة حلوة للود والضحكات ✨'],
