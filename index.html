@@ -88,7 +88,11 @@ footer{border-top-color:#e8e0ef;color:#93899d}
 #love-meter .age-card{position:relative;padding:20px 22px;border:1px solid #e5d9f0;border-radius:20px;background:linear-gradient(135deg,#fff 0%,#f7f0fc 55%,#eee4f8 100%);box-shadow:0 14px 34px rgba(85,55,115,.09);text-align:center;color:#4d3567}
 #love-meter .age-card h2{margin:0 0 14px;font-size:21px}
 #love-meter .age-card label{display:block;margin-bottom:6px;text-align:right;color:#655276;font-size:12px;font-weight:700}
-#love-meter .age-card input{width:100%;padding:10px 12px;border:1px solid #dfd2eb;border-radius:11px;background:#fff;color:#342541;font:inherit;font-size:13px}
+#love-meter .age-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;direction:rtl;text-align:right}
+ #love-meter .age-fields>div{min-width:0}
+ #love-meter .age-card input{width:100%;min-width:0;box-sizing:border-box;padding:10px 8px;border:1px solid #dfd2eb;border-radius:11px;background:#fff;color:#342541;font:inherit;font-size:13px;text-align:center;direction:ltr}
+ #love-meter .age-card input:focus{outline:none;border-color:#9068b6;box-shadow:0 0 0 3px #9068b61c}
+ @media(max-width:380px){#love-meter .age-fields{gap:6px}#love-meter .age-card input{padding:9px 4px;font-size:12px}}
 #love-meter .age-close{position:absolute;top:10px;left:10px;border:1px solid #e5d9f0;border-radius:9px;padding:5px 10px;background:#f4edf9;color:#624184;font:inherit;font-size:10px;cursor:pointer}
 #love-meter .age-actions{display:flex;justify-content:center;gap:8px;margin-top:12px}
 #love-meter .age-actions button{border:0;border-radius:10px;padding:8px 17px;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
@@ -181,8 +185,11 @@ footer{border-top-color:#e8e0ef;color:#93899d}
     <div class="age-card">
       <button class="age-close" id="age-close" type="button" aria-label="إغلاق حاسبة العمر">×</button>
       <h2>احسب عمرك</h2>
-      <label for="age-birthdate">تاريخ الميلاد</label>
-      <input id="age-birthdate" type="date" autocomplete="bday">
+      <div class="age-fields">
+        <div><label for="age-day">اليوم</label><input id="age-day" type="number" inputmode="numeric" min="1" max="31" step="1" placeholder="DD" aria-label="اليوم"></div>
+        <div><label for="age-month">الشهر</label><input id="age-month" type="number" inputmode="numeric" min="1" max="12" step="1" placeholder="MM" aria-label="الشهر"></div>
+        <div><label for="age-year">السنة</label><input id="age-year" type="number" inputmode="numeric" min="1900" max="2026" step="1" placeholder="YYYY" aria-label="السنة"></div>
+      </div>
       <div class="age-actions">
         <button class="age-calculate" id="age-calculate" type="button">احسب</button>
         <button class="age-reset" id="age-reset" type="button">إعادة</button>
@@ -227,11 +234,12 @@ footer{border-top-color:#e8e0ef;color:#93899d}
   const panel = document.getElementById('love-panel');
   const close = document.getElementById('love-close');
   const ageLaunch = document.getElementById('age-launch'), agePanel = document.getElementById('age-panel');
-  const ageClose = document.getElementById('age-close'), ageDate = document.getElementById('age-birthdate');
+  const ageClose = document.getElementById('age-close');
+  const ageDay = document.getElementById('age-day'), ageMonth = document.getElementById('age-month'), ageYear = document.getElementById('age-year');
   const ageCalculate = document.getElementById('age-calculate'), ageReset = document.getElementById('age-reset');
   const ageError = document.getElementById('age-error'), ageResult = document.getElementById('age-result');
   const ageLived = document.getElementById('age-lived'), ageNext = document.getElementById('age-next');
-  if(!first || !second || !calculate || !reset || !result || !percent || !message || !error || !water || !launch || !panel || !close || !ageLaunch || !agePanel || !ageClose || !ageDate || !ageCalculate || !ageReset || !ageError || !ageResult || !ageLived || !ageNext) return;
+  if(!first || !second || !calculate || !reset || !result || !percent || !message || !error || !water || !launch || !panel || !close || !ageLaunch || !agePanel || !ageClose || !ageDay || !ageMonth || !ageYear || !ageCalculate || !ageReset || !ageError || !ageResult || !ageLived || !ageNext) return;
   function showLovePanel(show){
     panel.hidden = !show;
     panel.style.display = show ? 'block' : 'none';
@@ -251,25 +259,43 @@ footer{border-top-color:#e8e0ef;color:#93899d}
     showAgePanel(agePanel.hidden || agePanel.style.display === 'none');
   });
   ageClose.addEventListener('click', function(){ showAgePanel(false); });
-  function localDate(value){ const p=value.split('-').map(Number); return new Date(p[0],p[1]-1,p[2]); }
+  ageYear.max = String(new Date().getFullYear());
+  function makeClampedDate(year, monthIndex, day){
+    const lastDay = new Date(year, monthIndex + 1, 0).getDate();
+    return new Date(year, monthIndex, Math.min(day, lastDay));
+  }
   ageCalculate.addEventListener('click', function(){
-    const birth=localDate(ageDate.value), today=new Date(); today.setHours(0,0,0,0);
-    if(!ageDate.value || Number.isNaN(birth.getTime()) || birth>today){ageError.hidden=false;ageResult.hidden=true;return;}
+    const day = Number(ageDay.value), month = Number(ageMonth.value), year = Number(ageYear.value);
+    const today = new Date(); today.setHours(0,0,0,0);
+    const currentYear = today.getFullYear();
+    const validNumbers = ageDay.value.trim() !== '' && ageMonth.value.trim() !== '' && ageYear.value.trim() !== '' &&
+      Number.isInteger(day) && Number.isInteger(month) && Number.isInteger(year);
+    const validRange = validNumbers && day >= 1 && day <= 31 && month >= 1 && month <= 12 && year >= 1900 && year <= currentYear;
+    const birth = validRange ? new Date(year, month - 1, day) : null;
+    const validDate = birth && birth.getFullYear() === year && birth.getMonth() === month - 1 && birth.getDate() === day && birth <= today;
+    if(!validDate){ageError.textContent='يرجى إدخال اليوم والشهر والسنة بشكل صحيح، وتجنب أي تاريخ مستقبلي.';ageError.hidden=false;ageResult.hidden=true;return;}
     ageError.hidden=true;
-    let years=today.getFullYear()-birth.getFullYear();
-    const thisYearBirthday=new Date(today.getFullYear(),birth.getMonth(),birth.getDate());
-    if(thisYearBirthday>today) years--;
-    let cursor=new Date(birth.getFullYear()+years,birth.getMonth(),birth.getDate()), months=0;
-    while(months<11){const candidate=new Date(cursor.getFullYear(),cursor.getMonth()+1,birth.getDate());if(candidate>today)break;cursor=candidate;months++;}
-    const days=Math.floor((today-cursor)/86400000);
-    let nextBirthday=new Date(today.getFullYear(),birth.getMonth(),birth.getDate());
-    if(nextBirthday<=today)nextBirthday=new Date(today.getFullYear()+1,birth.getMonth(),birth.getDate());
-    const daysLeft=Math.ceil((nextBirthday-today)/86400000);
+    let years = currentYear - year;
+    const anniversaryThisYear = makeClampedDate(currentYear, month - 1, day);
+    if(anniversaryThisYear > today) years--;
+    let cursor = makeClampedDate(year + years, month - 1, day), months = 0;
+    while(months < 11){
+      const candidate = makeClampedDate(cursor.getFullYear(), cursor.getMonth() + 1, day);
+      if(candidate > today) break;
+      cursor = candidate; months++;
+    }
+    const days = Math.floor((today - cursor) / 86400000);
+    let nextBirthday = makeClampedDate(currentYear, month - 1, day);
+    if(nextBirthday <= today) nextBirthday = makeClampedDate(currentYear + 1, month - 1, day);
+    const daysLeft = Math.ceil((nextBirthday - today) / 86400000);
     ageLived.textContent='عمرك: '+years+' سنة، و'+months+' شهر، و'+days+' يوم.';
     ageNext.textContent='الأيام المتبقية لعيد ميلادك القادم: '+daysLeft+' يوم.';
     ageResult.hidden=false;
   });
-  ageReset.addEventListener('click',function(){ageDate.value='';ageError.hidden=true;ageResult.hidden=true;});
+  ageReset.addEventListener('click',function(){
+    ageDay.value='';ageMonth.value='';ageYear.value='';
+    ageError.hidden=true;ageResult.hidden=true;
+  });
   const descriptions = [
     [25, 'بداية لطيفة، وكل شيء يبدأ بالتعارف الجميل 💜'],
     [45, 'مساحة حلوة للود والضحكات ✨'],
