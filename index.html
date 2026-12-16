@@ -934,7 +934,7 @@ body.light-mode #love-meter .tasbeeh-progress{background:#e9e0f5}
  const stage=root.querySelector('.mascot-stage');
  const images={walk:'assets/mascot-walk.png',kiss:'assets/mascot-kiss.png',wave:'assets/mascot-wave.png',laugh:'assets/mascot-laugh.png',angry:'assets/mascot-angry.png'};
  const loaded={};
- Object.keys(images).forEach(key=>{const pre=new Image();pre.onload=()=>loaded[key]=true;pre.src=images[key]});
+ Object.keys(images).forEach(key=>{const pre=new Image();pre.onload=()=>{loaded[key]=true;if(current===key)pose(key)};pre.src=images[key]});
  let x=12,direction=1,last=0,pausedUntil=0,nextGesture=performance.now()+4800,gestureTimer=null,raf=0,hidden=false,current='walk';
  const speed=27;
  function width(){return Math.max(0,window.innerWidth-root.offsetWidth)}
