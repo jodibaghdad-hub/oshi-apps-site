@@ -77,28 +77,27 @@ footer{border-top-color:#e8e0ef;color:#93899d}
 
 
 /* Oshi Apps — Love Meter (isolated addition) */
-#love-meter.section{padding:18px 0 22px}
+#love-meter.section{padding:0}
 #love-meter .love-launch-wrap{display:flex;justify-content:center}
 #love-meter .love-launch{border:1px solid #dfd0ed;border-radius:12px;padding:10px 24px;background:linear-gradient(135deg,#fff,#f1e7fa);color:#624184;font:inherit;font-size:14px;font-weight:800;box-shadow:0 6px 18px rgba(85,55,115,.10);cursor:pointer;transition:transform .18s,box-shadow .18s}
 #love-meter .love-launch:hover,#love-meter .age-launch:hover{transform:translateY(-2px);box-shadow:0 9px 22px rgba(85,55,115,.15)}
 #love-meter .age-launch{border:1px solid #dfd0ed;border-radius:12px;padding:10px 24px;background:linear-gradient(135deg,#fff,#f1e7fa);color:#624184;font:inherit;font-size:14px;font-weight:800;box-shadow:0 6px 18px rgba(85,55,115,.10);cursor:pointer;transition:transform .18s,box-shadow .18s}
-#love-meter .love-launch-wrap{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
-#age-calculator.section{padding:0 0 18px}
-#age-calculator .age-panel[hidden],#age-calculator .age-panel[style*="display:none"]{display:none!important}
-#age-calculator .age-panel{max-width:560px;margin:0 auto}
-#age-calculator .age-card{position:relative;padding:20px 22px;border:1px solid #e5d9f0;border-radius:20px;background:linear-gradient(135deg,#fff 0%,#f7f0fc 55%,#eee4f8 100%);box-shadow:0 14px 34px rgba(85,55,115,.09);text-align:center;color:#4d3567}
-#age-calculator h2{margin:0 0 14px;font-size:21px}
-#age-calculator label{display:block;margin-bottom:6px;text-align:right;color:#655276;font-size:12px;font-weight:700}
-#age-calculator input{width:100%;padding:10px 12px;border:1px solid #dfd2eb;border-radius:11px;background:#fff;color:#342541;font:inherit;font-size:13px}
-#age-calculator .age-close{position:absolute;top:10px;left:10px;border:1px solid #e5d9f0;border-radius:9px;padding:5px 10px;background:#f4edf9;color:#624184;font:inherit;font-size:10px;cursor:pointer}
-#age-calculator .age-actions{display:flex;justify-content:center;gap:8px;margin-top:12px}
-#age-calculator .age-actions button{border:0;border-radius:10px;padding:8px 17px;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
-#age-calculator .age-calculate{background:linear-gradient(135deg,#8b62b4,#624184);color:#fff}
-#age-calculator .age-reset{background:#eee5f7;color:#624184}
-#age-calculator .age-result{margin-top:14px;padding-top:10px;border-top:1px solid #e8def0;color:#5c476f;font-size:13px;font-weight:700}
-#age-calculator .age-result p{margin:6px 0}
-#age-calculator .age-error{margin:10px 0 0;color:#a33e69;font-size:12px}
-#love-meter .love-panel{max-width:900px;margin:14px auto 0;overflow:hidden;opacity:1;transform:translateY(0);transition:opacity .22s ease,transform .22s ease}
+#love-meter .love-launch-wrap{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin:14px auto 8px}
+#love-meter .age-panel[hidden],#love-meter .age-panel[style*="display:none"]{display:none!important}
+#love-meter .age-panel{max-width:560px;margin:8px auto 0}
+#love-meter .age-card{position:relative;padding:20px 22px;border:1px solid #e5d9f0;border-radius:20px;background:linear-gradient(135deg,#fff 0%,#f7f0fc 55%,#eee4f8 100%);box-shadow:0 14px 34px rgba(85,55,115,.09);text-align:center;color:#4d3567}
+#love-meter .age-card h2{margin:0 0 14px;font-size:21px}
+#love-meter .age-card label{display:block;margin-bottom:6px;text-align:right;color:#655276;font-size:12px;font-weight:700}
+#love-meter .age-card input{width:100%;padding:10px 12px;border:1px solid #dfd2eb;border-radius:11px;background:#fff;color:#342541;font:inherit;font-size:13px}
+#love-meter .age-close{position:absolute;top:10px;left:10px;border:1px solid #e5d9f0;border-radius:9px;padding:5px 10px;background:#f4edf9;color:#624184;font:inherit;font-size:10px;cursor:pointer}
+#love-meter .age-actions{display:flex;justify-content:center;gap:8px;margin-top:12px}
+#love-meter .age-actions button{border:0;border-radius:10px;padding:8px 17px;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+#love-meter .age-calculate{background:linear-gradient(135deg,#8b62b4,#624184);color:#fff}
+#love-meter .age-reset{background:#eee5f7;color:#624184}
+#love-meter .age-result{margin-top:14px;padding-top:10px;border-top:1px solid #e8def0;color:#5c476f;font-size:13px;font-weight:700}
+#love-meter .age-result p{margin:6px 0}
+#love-meter .age-error{margin:10px 0 0;color:#a33e69;font-size:12px}
+#love-meter .love-panel{max-width:900px;margin:8px auto 0;overflow:hidden;opacity:1;transform:translateY(0);transition:opacity .22s ease,transform .22s ease}
 #love-meter .love-panel[hidden],#love-meter .love-panel[style*="display:none"]{display:none!important}
 #love-meter .love-close{grid-area:close;justify-self:end;border:1px solid #e5d9f0;border-radius:9px;padding:5px 10px;background:#f4edf9;color:#624184;font:inherit;font-size:10px;font-weight:700;cursor:pointer}
 #love-meter .love-card{max-width:900px;min-height:0;margin:0 auto;padding:20px 24px;border:1px solid #e5d9f0;border-radius:22px;background:linear-gradient(135deg,#fff 0%,#f7f0fc 55%,#eee4f8 100%);box-shadow:0 14px 34px rgba(85,55,115,.09);display:grid;grid-template-columns:minmax(0,1fr) 190px;grid-template-areas:"close visual" "kicker visual" "title visual" "intro visual" "fields visual" "actions visual" "error visual";column-gap:24px;align-items:center;text-align:center}
@@ -125,8 +124,9 @@ footer{border-top-color:#e8e0ef;color:#93899d}
 #love-meter .love-message{margin:5px 0;color:#5c476f;font-size:13px;font-weight:800}
 #love-meter .love-note{margin:7px 0 0;color:#9689a2;font-size:10px;line-height:1.6}
 #love-meter .love-error{margin:9px 0 0;color:#a33e69;font-size:12px}
-@media(max-width:600px){#love-meter.section{padding:12px 0 16px}#love-meter .love-panel{margin-top:10px}#love-meter .love-card{max-width:100%;border-radius:18px;padding:13px 11px;grid-template-columns:minmax(0,1fr) 105px;column-gap:10px}#love-meter .love-heart{width:82px}#love-meter .love-fields{gap:7px}#love-meter input{padding:9px 7px;font-size:11px}#love-meter .love-card button{padding:8px 11px;font-size:11px}#love-meter .love-note{font-size:9px}#love-meter .love-launch,#love-meter .age-launch{padding:9px 20px;font-size:13px}#age-calculator .age-card{padding:17px 12px}}
+@media(max-width:600px){#love-meter.section{padding:0}#love-meter .love-panel{margin-top:10px}#love-meter .love-card{max-width:100%;border-radius:18px;padding:13px 11px;grid-template-columns:minmax(0,1fr) 105px;column-gap:10px}#love-meter .love-heart{width:82px}#love-meter .love-fields{gap:7px}#love-meter input{padding:9px 7px;font-size:11px}#love-meter .love-card button{padding:8px 11px;font-size:11px}#love-meter .love-note{font-size:9px}#love-meter .love-launch,#love-meter .age-launch{padding:9px 20px;font-size:13px}#love-meter .age-card{padding:17px 12px}}
 
+#love-meter + .hero{padding-top:26px}
 </style>
 </head>
 <body>
@@ -135,7 +135,7 @@ footer{border-top-color:#e8e0ef;color:#93899d}
 <section class="section wrap" id="love-meter" aria-labelledby="love-meter-title">
   <div class="love-launch-wrap">
     <button class="love-launch" id="love-launch" type="button" aria-expanded="false" aria-controls="love-panel">💜 مقياس الحب</button>
-    <button class="age-launch" id="age-launch" type="button" aria-expanded="false" aria-controls="age-panel">احسب عمرك</button>
+    <button class="age-launch" id="age-launch" type="button" aria-expanded="false" aria-controls="age-panel">🎂 احسب عمرك</button>
   </div>
   <div class="love-panel" id="love-panel" hidden style="display:none">
   <div class="love-card">
@@ -176,12 +176,10 @@ footer{border-top-color:#e8e0ef;color:#93899d}
     <p class="love-error" id="love-error" role="alert" hidden>يرجى كتابة الاسمين أولاً.</p>
   </div>
   </div>
-</section>
 
-<section class="section wrap" id="age-calculator" aria-label="حاسبة العمر">
   <div class="age-panel" id="age-panel" hidden style="display:none">
     <div class="age-card">
-      <button class="age-close" id="age-close" type="button" aria-label="إغلاق حاسبة العمر">إغلاق ×</button>
+      <button class="age-close" id="age-close" type="button" aria-label="إغلاق حاسبة العمر">×</button>
       <h2>احسب عمرك</h2>
       <label for="age-birthdate">تاريخ الميلاد</label>
       <input id="age-birthdate" type="date" autocomplete="bday">
