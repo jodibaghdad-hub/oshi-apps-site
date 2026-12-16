@@ -77,8 +77,14 @@ footer{border-top-color:#e8e0ef;color:#93899d}
 
 
 /* Oshi Apps — Love Meter (isolated addition) */
-#love-meter.section{padding:22px 0 26px}
-#love-meter .love-card{max-width:900px;min-height:0;margin:0 auto;padding:20px 24px;border:1px solid #e5d9f0;border-radius:22px;background:linear-gradient(135deg,#fff 0%,#f7f0fc 55%,#eee4f8 100%);box-shadow:0 14px 34px rgba(85,55,115,.09);display:grid;grid-template-columns:minmax(0,1fr) 190px;grid-template-areas:"kicker visual" "title visual" "intro visual" "fields visual" "actions visual" "error visual";column-gap:24px;align-items:center;text-align:center}
+#love-meter.section{padding:18px 0 22px}
+#love-meter .love-launch-wrap{display:flex;justify-content:center}
+#love-meter .love-launch{border:1px solid #dfd0ed;border-radius:12px;padding:10px 24px;background:linear-gradient(135deg,#fff,#f1e7fa);color:#624184;font:inherit;font-size:14px;font-weight:800;box-shadow:0 6px 18px rgba(85,55,115,.10);cursor:pointer;transition:transform .18s,box-shadow .18s}
+#love-meter .love-launch:hover{transform:translateY(-2px);box-shadow:0 9px 22px rgba(85,55,115,.15)}
+#love-meter .love-panel{max-width:900px;margin:14px auto 0;overflow:hidden;opacity:1;transform:translateY(0);transition:opacity .22s ease,transform .22s ease}
+#love-meter .love-panel[hidden]{display:none!important}
+#love-meter .love-close{grid-area:close;justify-self:end;border:1px solid #e5d9f0;border-radius:9px;padding:5px 10px;background:#f4edf9;color:#624184;font:inherit;font-size:10px;font-weight:700;cursor:pointer}
+#love-meter .love-card{max-width:900px;min-height:0;margin:0 auto;padding:20px 24px;border:1px solid #e5d9f0;border-radius:22px;background:linear-gradient(135deg,#fff 0%,#f7f0fc 55%,#eee4f8 100%);box-shadow:0 14px 34px rgba(85,55,115,.09);display:grid;grid-template-columns:minmax(0,1fr) 190px;grid-template-areas:"close visual" "kicker visual" "title visual" "intro visual" "fields visual" "actions visual" "error visual";column-gap:24px;align-items:center;text-align:center}
 #love-meter .love-kicker{grid-area:kicker;color:#8b68ad;font-size:11px;font-weight:800;letter-spacing:.4px}
 #love-meter h2{grid-area:title;margin:3px 0;font-size:22px;color:#4d3567}
 #love-meter .love-intro{grid-area:intro;margin:0 auto 12px;color:#82748f;font-size:12px}
@@ -102,7 +108,7 @@ footer{border-top-color:#e8e0ef;color:#93899d}
 #love-meter .love-message{margin:5px 0;color:#5c476f;font-size:13px;font-weight:800}
 #love-meter .love-note{margin:7px 0 0;color:#9689a2;font-size:10px;line-height:1.6}
 #love-meter .love-error{margin:9px 0 0;color:#a33e69;font-size:12px}
-@media(max-width:600px){#love-meter.section{padding:14px 0 18px}#love-meter .love-card{max-width:100%;border-radius:18px;padding:15px 13px;grid-template-columns:minmax(0,1fr) 105px;column-gap:10px}#love-meter .love-heart{width:82px}#love-meter .love-fields{gap:7px}#love-meter input{padding:9px 7px;font-size:11px}#love-meter button{padding:8px 11px;font-size:11px}#love-meter .love-note{font-size:9px}}
+@media(max-width:600px){#love-meter.section{padding:12px 0 16px}#love-meter .love-panel{margin-top:10px}#love-meter .love-card{max-width:100%;border-radius:18px;padding:13px 11px;grid-template-columns:minmax(0,1fr) 105px;column-gap:10px}#love-meter .love-heart{width:82px}#love-meter .love-fields{gap:7px}#love-meter input{padding:9px 7px;font-size:11px}#love-meter .love-card button{padding:8px 11px;font-size:11px}#love-meter .love-note{font-size:9px}#love-meter .love-launch{padding:9px 20px;font-size:13px}}
 
 </style>
 </head>
@@ -113,7 +119,12 @@ footer{border-top-color:#e8e0ef;color:#93899d}
 
 <section class="hero wrap"><div><span class="eyebrow">مساحة المنتجات الرقمية</span><h1>أفكارك بمكان واحد.<br><em>مع Oshi aNote.</em></h1><p>مرحباً بك في Oshi Apps؛ الموقع الرسمي لتطبيق أوشي نوت، دفتر ملاحظات مصمم لتسهيل تدوين أفكارك وتنظيمها بتجربة واضحة وعملية.</p></div><div class="hero-art" aria-hidden="true"><div class="orb"><strong>O.</strong></div><span class="float f1">مصممة ببساطة</span><span class="float f2">تجربة عملية · دائماً تتطور</span></div></section>
 <section class="section wrap" id="love-meter" aria-labelledby="love-meter-title">
+  <div class="love-launch-wrap">
+    <button class="love-launch" id="love-launch" type="button" aria-expanded="false" aria-controls="love-panel">💜 مقياس الحب</button>
+  </div>
+  <div class="love-panel" id="love-panel" hidden>
   <div class="love-card">
+    <button class="love-close" id="love-close" type="button" aria-label="إغلاق مقياس الحب">إغلاق ×</button>
     <span class="love-kicker">فقرة ترفيهية خفيفة</span>
     <h2 id="love-meter-title">💜 مقياس الحب</h2>
     <p class="love-intro">اكتب اسمين واكتشف النسبة بطريقة مرحة!</p>
@@ -149,6 +160,7 @@ footer{border-top-color:#e8e0ef;color:#93899d}
     </div>
     <p class="love-error" id="love-error" role="alert" hidden>يرجى كتابة الاسمين أولاً.</p>
   </div>
+  </div>
 </section>
 <section class="section wrap" id="apps"><div class="section-head"><div><span class="eyebrow">اكتشف منتجاتنا</span><h2>تطبيق أوشي نوت</h2><p>التطبيق المتاح على الموقع حالياً.</p></div></div>
 <div class="grid">
@@ -173,7 +185,18 @@ footer{border-top-color:#e8e0ef;color:#93899d}
   const message = document.getElementById('love-message');
   const error = document.getElementById('love-error');
   const water = document.getElementById('love-water');
-  if(!first || !second || !calculate || !reset || !result || !percent || !message || !error || !water) return;
+  const launch = document.getElementById('love-launch');
+  const panel = document.getElementById('love-panel');
+  const close = document.getElementById('love-close');
+  if(!first || !second || !calculate || !reset || !result || !percent || !message || !error || !water || !launch || !panel || !close) return;
+  launch.addEventListener('click', function(){
+    panel.hidden = false;
+    launch.setAttribute('aria-expanded','true');
+  });
+  close.addEventListener('click', function(){
+    panel.hidden = true;
+    launch.setAttribute('aria-expanded','false');
+  });
   const descriptions = [
     [25, 'بداية لطيفة، وكل شيء يبدأ بالتعارف الجميل 💜'],
     [45, 'مساحة حلوة للود والضحكات ✨'],
