@@ -539,6 +539,12 @@ body.light-mode #love-meter .tasbeeh-progress{background:#e9e0f5}
 @keyframes oshi-sprite-fx{0%{opacity:0;transform:translate(-50%,8px) scale(.55)}18%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--fx-x,18px)),-62px) scale(1.12)}}
 @media(max-width:600px){#oshi-mascot{width:104px;height:116px;bottom:3px}#oshi-mascot .mascot-character{width:104px;height:112px}#oshi-mascot .mascot-sprite{height:108px;max-width:104px}#oshi-mascot .mascot-speech{bottom:105px}}
 @media(prefers-reduced-motion:reduce){#oshi-mascot .mascot-character{animation:none!important}#oshi-mascot .mascot-fx{animation-duration:.01ms!important}}
+
+/* Footer safety space: keeps fixed mascot clear of copyright text. */
+footer.wrap{padding-bottom:112px!important;flex-wrap:wrap;align-items:center}
+@media(max-width:720px){footer.wrap{padding-bottom:112px!important}}
+@media(hover:none){#oshi-mascot .mascot-hide{opacity:.72;pointer-events:auto}}
+#oshi-mascot .mascot-character:focus-visible{outline:2px solid #b99cdb;outline-offset:3px}
 </style>
 </head>
 <body>
