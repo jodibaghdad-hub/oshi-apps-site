@@ -508,26 +508,47 @@ body.light-mode #love-meter .tasbeeh-progress{background:#e9e0f5}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
 
-/* ===== Floating Oshi mascot — isolated addition ===== */
-#oshi-mascot{position:fixed;z-index:45;inset-inline-end:clamp(12px,2.2vw,28px);bottom:clamp(14px,2.5vh,26px);width:104px;height:112px;display:grid;place-items:end center;pointer-events:none;font-family:inherit}
-#oshi-mascot .mascot-stage{position:relative;width:100%;height:100%;display:grid;place-items:center;pointer-events:none}
-#oshi-mascot .mascot-character{position:relative;z-index:2;width:88px;height:88px;border:1px solid #ffffffbd;border-radius:31px 31px 27px 27px;background:radial-gradient(circle at 32% 22%,#fff 0 5%,transparent 27%),linear-gradient(145deg,#d9c4f3,#a77bd2 58%,#7650a3);box-shadow:0 12px 28px #65418f35,inset 0 2px 5px #ffffffa8;display:grid;place-items:center;font-size:45px;line-height:1;cursor:pointer;touch-action:manipulation;pointer-events:auto;animation:oshi-mascot-dance 2.8s ease-in-out infinite;user-select:none;-webkit-tap-highlight-color:transparent}
-#oshi-mascot .mascot-character:focus-visible,#oshi-mascot .mascot-minimize:focus-visible{outline:3px solid #a985d0;outline-offset:4px}
-#oshi-mascot .mascot-character.is-laugh{animation:oshi-mascot-laugh .42s ease-in-out 4}
-#oshi-mascot .mascot-character.is-grumpy{animation:oshi-mascot-grumpy .36s ease-in-out 5;filter:saturate(1.12)}
-#oshi-mascot .mascot-speech{position:absolute;z-index:4;bottom:91px;right:50%;transform:translateX(50%) translateY(5px);white-space:nowrap;padding:4px 10px;border:1px solid #ffffffc9;border-radius:20px;background:#fff;color:#65418f;font-size:11px;font-weight:900;box-shadow:0 5px 18px #49365a20;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s}
-#oshi-mascot .mascot-speech.show{opacity:1;transform:translateX(50%) translateY(0)}
-#oshi-mascot .mascot-minimize{position:absolute;z-index:5;top:1px;left:1px;width:21px;height:21px;border:1px solid #ffffffc9;border-radius:50%;background:#fff;color:#65418f;font-size:13px;line-height:1;cursor:pointer;pointer-events:auto;box-shadow:0 3px 10px #49365a20}
-#oshi-mascot .mascot-heart{position:absolute;z-index:3;bottom:61px;right:50%;font-size:15px;color:#9562c4;opacity:0;pointer-events:none;text-shadow:0 2px 8px #9562c455;animation:oshi-mascot-heart 1.9s ease-out forwards}
-#oshi-mascot.is-minimized{width:34px;height:34px}
-#oshi-mascot.is-minimized .mascot-character{width:34px;height:34px;border-radius:13px;font-size:19px;animation:none}
-#oshi-mascot.is-minimized .mascot-minimize,#oshi-mascot.is-minimized .mascot-speech,#oshi-mascot.is-minimized .mascot-heart{display:none}
-@keyframes oshi-mascot-dance{0%,100%{transform:translateY(0) rotate(-3deg)}25%{transform:translateY(-5px) rotate(4deg)}50%{transform:translateY(-1px) rotate(-4deg)}75%{transform:translateY(-6px) rotate(3deg)}}
-@keyframes oshi-mascot-laugh{0%,100%{transform:rotate(0) scale(1)}25%{transform:rotate(-12deg) scale(1.08)}50%{transform:rotate(12deg) scale(1.1)}75%{transform:rotate(-8deg) scale(1.05)}}
-@keyframes oshi-mascot-grumpy{0%,100%{transform:translateX(0) scale(1)}25%{transform:translateX(-5px) rotate(-7deg)}50%{transform:translateX(5px) rotate(7deg)}75%{transform:translateX(-3px) rotate(-4deg)}}
-@keyframes oshi-mascot-heart{0%{opacity:0;transform:translate(0,0) scale(.55)}15%{opacity:1}100%{opacity:0;transform:translate(var(--heart-drift,18px),-76px) scale(1.15)}}
-@media(max-width:600px){#oshi-mascot{width:82px;height:92px;inset-inline-end:8px;bottom:10px}#oshi-mascot .mascot-character{width:72px;height:72px;border-radius:26px;font-size:38px}#oshi-mascot .mascot-speech{bottom:76px}}
-@media(prefers-reduced-motion:reduce){#oshi-mascot .mascot-character{animation:none!important}#oshi-mascot .mascot-heart{animation-duration:.01ms}}
+/* ===== Full-body transparent Chibi mascot — isolated replacement ===== */
+#oshi-mascot{position:fixed;z-index:45;left:0;bottom:5px;width:104px;height:116px;pointer-events:none;overflow:visible;font-family:inherit;will-change:left}
+#oshi-mascot .mascot-stage{position:relative;width:100%;height:100%;pointer-events:none;display:grid;place-items:end center}
+#oshi-mascot .mascot-character{position:absolute;inset:auto 0 0;width:104px;height:112px;padding:0;margin:0;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;display:block;cursor:pointer;pointer-events:auto;touch-action:manipulation;overflow:visible;outline-offset:3px;-webkit-tap-highlight-color:transparent}
+#oshi-mascot .mascot-svg{display:block;width:100%;height:100%;overflow:visible;background:transparent}
+#oshi-mascot .mascot-speech{position:absolute;z-index:5;bottom:105px;left:50%;transform:translate(-50%,5px);white-space:nowrap;padding:4px 10px;border:1px solid #b99cdb77;border-radius:16px;background:rgba(250,246,255,.82);backdrop-filter:blur(7px);color:#65418f;font-size:11px;font-weight:900;box-shadow:0 4px 14px #49365a18;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s}
+#oshi-mascot .mascot-speech.show{opacity:1;transform:translate(-50%,0)}
+#oshi-mascot .mascot-hide{position:absolute;z-index:7;top:0;right:2px;width:17px;height:17px;padding:0;border:0;border-radius:50%;background:#7650a3;color:#fff;font-size:12px;line-height:17px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .18s}
+#oshi-mascot:hover .mascot-hide,#oshi-mascot:focus-within .mascot-hide{opacity:.88;pointer-events:auto}
+#oshi-mascot .mascot-fx{position:absolute;z-index:4;left:50%;bottom:73px;font-size:15px;color:#a477cc;pointer-events:none;animation:oshi-chibi-fx 1.8s ease-out forwards}
+#oshi-mascot .mascot-kiss{color:#d875b5}
+#oshi-mascot.is-hidden{display:none}
+#oshi-mascot .arm-left,#oshi-mascot .arm-right,#oshi-mascot .leg-left,#oshi-mascot .leg-right,#oshi-mascot .head-group,#oshi-mascot .mouth-normal,#oshi-mascot .face-laugh,#oshi-mascot .face-grumpy,#oshi-mascot .arms-cross{transform-box:fill-box}
+#oshi-mascot .arm-left,#oshi-mascot .arm-right{transform-origin:50% 15%}
+#oshi-mascot .leg-left,#oshi-mascot .leg-right{transform-origin:50% 8%}
+#oshi-mascot .head-group{transform-origin:50% 90%}
+#oshi-mascot .face-laugh,#oshi-mascot .face-grumpy,#oshi-mascot .arms-cross{opacity:0}
+#oshi-mascot.is-walking .leg-left{animation:oshi-leg-step .42s ease-in-out infinite alternate}
+#oshi-mascot.is-walking .leg-right{animation:oshi-leg-step .42s ease-in-out infinite alternate-reverse}
+#oshi-mascot.is-walking .arm-left{animation:oshi-arm-step .42s ease-in-out infinite alternate}
+#oshi-mascot.is-walking .arm-right{animation:oshi-arm-step .42s ease-in-out infinite alternate-reverse}
+#oshi-mascot.is-walking .head-group{animation:oshi-head-bob .42s ease-in-out infinite alternate}
+#oshi-mascot.is-dancing .arm-left{animation:oshi-dance-arm .5s ease-in-out infinite alternate}
+#oshi-mascot.is-dancing .arm-right{animation:oshi-dance-arm .5s ease-in-out infinite alternate-reverse}
+#oshi-mascot.is-dancing .head-group{animation:oshi-head-bob .35s ease-in-out infinite alternate}
+#oshi-mascot.is-waving .arm-right{animation:oshi-wave .28s ease-in-out 5}
+#oshi-mascot.is-kissing .arm-right{transform:rotate(-48deg) translate(-2px,-2px)}
+#oshi-mascot.is-laughing .face-laugh,#oshi-mascot.is-grumpy .face-grumpy{opacity:1}
+#oshi-mascot.is-laughing .mouth-normal,#oshi-mascot.is-grumpy .mouth-normal{opacity:0}
+#oshi-mascot.is-grumpy .arms-cross{opacity:1}
+#oshi-mascot.is-grumpy .arm-left,#oshi-mascot.is-grumpy .arm-right{opacity:0}
+#oshi-mascot.is-laughing .head-group{animation:oshi-chibi-giggle .22s ease-in-out 7}
+@keyframes oshi-leg-step{from{transform:rotate(-19deg)}to{transform:rotate(19deg)}}
+@keyframes oshi-arm-step{from{transform:rotate(18deg)}to{transform:rotate(-18deg)}}
+@keyframes oshi-head-bob{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-2px) rotate(2deg)}}
+@keyframes oshi-dance-arm{from{transform:rotate(-52deg)}to{transform:rotate(48deg)}}
+@keyframes oshi-wave{0%,100%{transform:rotate(-15deg)}50%{transform:rotate(-78deg)}}
+@keyframes oshi-chibi-giggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+@keyframes oshi-chibi-fx{0%{opacity:0;transform:translate(-50%,8px) scale(.5)}20%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--fx-x,18px)),-55px) scale(1.15)}}
+@media(max-width:600px){#oshi-mascot{width:88px;height:102px;bottom:3px}#oshi-mascot .mascot-character{width:90px;height:100px}#oshi-mascot .mascot-speech{bottom:95px}}
+@media(prefers-reduced-motion:reduce){#oshi-mascot .mascot-svg *{animation-duration:.01ms!important;animation-iteration-count:1!important}#oshi-mascot .mascot-fx{animation-duration:.01ms!important}}
 </style>
 </head>
 <body>
@@ -901,74 +922,104 @@ body.light-mode #love-meter .tasbeeh-progress{background:#e9e0f5}
 })();
 </script>
 
-<!-- Floating interactive mascot: self-contained and independent of site sections -->
-<div id="oshi-mascot" aria-label="شخصية أوشي التفاعلية">
+<!-- Full-body transparent Chibi mascot: isolated replacement -->
+<div id="oshi-mascot" class="is-walking" aria-label="شخصية أوشي الكرتونية">
  <div class="mascot-stage">
   <span class="mascot-speech" id="oshi-mascot-speech" aria-live="polite"></span>
-  <button class="mascot-minimize" id="oshi-mascot-minimize" type="button" aria-label="تصغير الشخصية" title="تصغير">−</button>
-  <button class="mascot-character" id="oshi-mascot-character" type="button" aria-label="المس الشخصية للتفاعل" title="المسني!">🐱</button>
+  <button class="mascot-hide" id="oshi-mascot-hide" type="button" aria-label="إخفاء الشخصية">×</button>
+  <button class="mascot-character" id="oshi-mascot-character" type="button" aria-label="تفاعلي مع الشخصية الكرتونية">
+   <svg class="mascot-svg" viewBox="0 0 110 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="فتاة كرتونية صغيرة بشعر وملابس لافندر">
+    <defs>
+     <linearGradient id="chibiHair" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e2c9ff"/><stop offset=".55" stop-color="#a879d4"/><stop offset="1" stop-color="#70449f"/></linearGradient>
+     <linearGradient id="chibiDress" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f1dcff"/><stop offset="1" stop-color="#9b70c8"/></linearGradient>
+     <linearGradient id="chibiSkin" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe5d9"/><stop offset="1" stop-color="#f4bfae"/></linearGradient>
+    </defs>
+    <g class="leg-left"><path d="M43 91 Q39 101 37 108" fill="none" stroke="#f2c6b8" stroke-width="7" stroke-linecap="round"/><path d="M29 109 Q36 105 43 109 Q47 114 39 116 L28 115 Q24 113 29 109Z" fill="#7650a3"/><path d="M30 111h10" stroke="#e9d7fa" stroke-width="1.8" stroke-linecap="round"/></g>
+    <g class="leg-right"><path d="M64 91 Q68 101 72 108" fill="none" stroke="#f2c6b8" stroke-width="7" stroke-linecap="round"/><path d="M67 109 Q74 105 81 109 Q85 114 77 116 L66 115 Q62 113 67 109Z" fill="#7650a3"/><path d="M68 111h10" stroke="#e9d7fa" stroke-width="1.8" stroke-linecap="round"/></g>
+    <path d="M37 58 Q55 49 73 58 L78 91 Q56 101 32 91Z" fill="url(#chibiDress)" stroke="#8054a8" stroke-width="1.2"/>
+    <path d="M43 63 Q55 70 68 63" fill="none" stroke="#fff0ff" stroke-width="2" opacity=".9"/>
+    <path d="M54 75l3 4 3-4" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <g class="arm-left"><path d="M38 62 Q28 68 27 79" fill="none" stroke="#f4c9b8" stroke-width="7" stroke-linecap="round"/><path d="M27 78q-5 3-2 7 4 3 7-2" fill="#f4c9b8"/></g>
+    <g class="arm-right"><path d="M72 62 Q83 67 84 78" fill="none" stroke="#f4c9b8" stroke-width="7" stroke-linecap="round"/><path d="M84 77q5 3 2 8-4 3-7-2" fill="#f4c9b8"/></g>
+    <g class="arms-cross" fill="none" stroke="#f4c9b8" stroke-width="6" stroke-linecap="round"><path d="M37 68q15 13 34 2"/><path d="M73 68Q57 83 38 72"/></g>
+    <g class="head-group">
+     <path d="M27 35 Q20 8 53 6 Q88 5 84 42 Q81 59 69 62 L39 59 Q25 51 27 35Z" fill="url(#chibiHair)" stroke="#71489b" stroke-width="1.3"/>
+     <path d="M28 27 Q13 18 18 38 Q19 51 31 48" fill="url(#chibiHair)" stroke="#71489b" stroke-width="1.2"/>
+     <path d="M80 27 Q97 17 92 39 Q91 51 79 48" fill="url(#chibiHair)" stroke="#71489b" stroke-width="1.2"/>
+     <circle cx="25" cy="23" r="7" fill="#c99ce9" stroke="#8054a8"/><circle cx="85" cy="23" r="7" fill="#c99ce9" stroke="#8054a8"/>
+     <path d="M32 28 Q32 12 54 12 Q76 12 78 31 L76 48 Q73 63 55 65 Q35 63 32 47Z" fill="url(#chibiSkin)" stroke="#d69f91" stroke-width="1"/>
+     <path d="M32 31 Q38 13 56 17 Q68 18 78 31 Q75 12 59 9 Q38 7 29 24Z" fill="url(#chibiHair)"/>
+     <path d="M47 12 Q38 23 43 29 Q50 24 53 17" fill="#c08fe0"/>
+     <g class="face-normal">
+      <ellipse cx="44" cy="40" rx="4.3" ry="6" fill="#493454"/><ellipse cx="65" cy="40" rx="4.3" ry="6" fill="#493454"/>
+      <circle cx="45.5" cy="37.5" r="1.5" fill="#fff"/><circle cx="66.5" cy="37.5" r="1.5" fill="#fff"/>
+      <path d="M51 52q4 4 8 0" fill="none" stroke="#a75d75" stroke-width="1.8" stroke-linecap="round"/>
+     </g>
+     <g class="face-laugh" fill="none" stroke="#704b81" stroke-width="2.2" stroke-linecap="round"><path d="M39 41q5 5 10 0"/><path d="M60 41q5 5 10 0"/><path d="M49 51q6 9 13 0" fill="#bd668b"/></g>
+     <g class="face-grumpy"><path d="M39 36l10 3M69 36l-10 3" stroke="#704b81" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="44" cy="42" rx="3.5" ry="4.5" fill="#493454"/><ellipse cx="65" cy="42" rx="3.5" ry="4.5" fill="#493454"/><circle cx="46" cy="40" r="1.2" fill="#fff"/><circle cx="67" cy="40" r="1.2" fill="#fff"/><ellipse cx="55" cy="53" rx="4" ry="3" fill="#a75d75"/></g>
+     <path d="M35 49q5 4 9 0M67 49q5 4 9 0" stroke="#ee91a9" stroke-width="2.4" stroke-linecap="round" opacity=".65"/>
+     <path d="M39 8q-8-5-12 4 9 1 12-4ZM72 9q8-5 12 4-9 1-12-4Z" fill="#f0d7ff" stroke="#a879d4"/>
+    </g>
+   </svg>
+  </button>
  </div>
 </div>
 <script>
-/* Floating Oshi mascot — isolated interaction */
+/* Chibi mascot movement, autonomous gestures, and touch reactions */
 (function(){
- const root=document.getElementById('oshi-mascot');
- const character=document.getElementById('oshi-mascot-character');
- const speech=document.getElementById('oshi-mascot-speech');
- const minimize=document.getElementById('oshi-mascot-minimize');
- if(!root||!character||!speech||!minimize)return;
- let resetTimer=null,heartTimer=null,grumpyNext=false;
- function say(message,state){
-  clearTimeout(resetTimer);
-  character.classList.remove('is-laugh','is-grumpy');
-  void character.offsetWidth;
-  character.classList.add(state);
-  speech.textContent=message;
-  speech.classList.add('show');
-  resetTimer=setTimeout(function(){
-   character.classList.remove('is-laugh','is-grumpy');
-   speech.classList.remove('show');
-  },2400);
+ const root=document.getElementById('oshi-mascot'),button=document.getElementById('oshi-mascot-character');
+ const speech=document.getElementById('oshi-mascot-speech'),hide=document.getElementById('oshi-mascot-hide');
+ if(!root||!button||!speech||!hide)return;
+ const stage=root.querySelector('.mascot-stage');
+ let x=12,direction=1,last=0,pausedUntil=0,nextGesture=performance.now()+5200,gestureTimer=null,raf=0,hidden=false;
+ const speed=24;
+ function width(){return Math.max(0,window.innerWidth-root.offsetWidth)}
+ function face(mode,message){
+  root.classList.remove('is-walking','is-dancing','is-waving','is-kissing','is-laughing','is-grumpy');
+  root.classList.add(mode);
+  speech.textContent=message;speech.classList.add('show');
+ }
+ function clearFx(){stage.querySelectorAll('.mascot-fx').forEach(el=>el.remove())}
+ function fx(symbol,cls,count){
+  for(let i=0;i<count;i++){const el=document.createElement('span');el.className='mascot-fx '+(cls||'');el.textContent=symbol;el.style.setProperty('--fx-x',(Math.round(Math.random()*48)-24)+'px');el.style.left=(35+Math.random()*30)+'%';el.style.animationDelay=(i*.16)+'s';stage.appendChild(el);setTimeout(()=>el.remove(),2100+i*160)}
+ }
+ function walk(){root.classList.remove('is-dancing','is-waving','is-kissing','is-laughing','is-grumpy');root.classList.add('is-walking');speech.classList.remove('show')}
+ function gesture(){
+  if(hidden||performance.now()<pausedUntil)return;
+  const pick=Math.floor(Math.random()*3);
+  if(pick===0){face('is-dancing','♪');fx('♫','',2);gestureTimer=setTimeout(walk,1800)}
+  else if(pick===1){face('is-waving','أهلاً بك! 💜');gestureTimer=setTimeout(walk,1700)}
+  else{face('is-kissing','مووواه!');fx('💜','mascot-kiss',3);fx('♥','mascot-kiss',2);gestureTimer=setTimeout(walk,1900)}
+  nextGesture=performance.now()+6500+Math.random()*4500;
+ }
+ function tick(now){
+  if(hidden){raf=requestAnimationFrame(tick);return}
+  const dt=last?Math.min((now-last)/1000,.05):0;last=now;
+  if(now>=pausedUntil){
+   if(!root.classList.contains('is-walking'))walk();
+   x+=direction*speed*dt;
+   const max=width();
+   if(x>=max){x=max;direction=-1}
+   if(x<=0){x=0;direction=1}
+   root.style.left=x+'px';
+   root.style.transform=direction<0?'scaleX(-1)':'scaleX(1)';
+   if(now>=nextGesture)gesture();
+  }
+  raf=requestAnimationFrame(tick);
  }
  function interact(){
-  if(root.classList.contains('is-minimized'))return;
-  if(grumpyNext){character.textContent='😾';say('أوووف! لا تزعجني 😤','is-grumpy');}
-  else{character.textContent='😹';say('هههه! فرّحتني 😄','is-laugh');}
-  grumpyNext=!grumpyNext;
-  setTimeout(function(){character.textContent='🐱';},2400);
-  hearts(4);
+  if(hidden)return;
+  clearTimeout(gestureTimer);clearFx();pausedUntil=performance.now()+2100;
+  const grumpy=Math.random()<.5;
+  if(grumpy){face('is-grumpy','أوووف 😤');}
+  else{face('is-laughing',Math.random()<.5?'هههه 😄':'أهلاً بك! 💜');fx('✦','',3)}
+  setTimeout(()=>{if(!hidden){walk();nextGesture=performance.now()+3500}},2100);
  }
- function hearts(amount){
-  if(root.classList.contains('is-minimized'))return;
-  for(let i=0;i<amount;i++){
-   const heart=document.createElement('span');
-   heart.className='mascot-heart';
-   heart.textContent=i%2?'💜':'♥';
-   heart.style.setProperty('--heart-drift',(Math.round(Math.random()*52)-26)+'px');
-   heart.style.right=(35+Math.round(Math.random()*30))+'%';
-   heart.style.animationDelay=(i*.12)+'s';
-   root.querySelector('.mascot-stage').appendChild(heart);
-   setTimeout(function(){heart.remove();},2300+i*120);
-  }
- }
- character.addEventListener('pointerdown',function(event){
-  if(event.button!==undefined&&event.button!==0)return;
-  event.preventDefault();
-  interact();
- });
- character.addEventListener('keydown',function(event){
-  if(event.key==='Enter'||event.key===' '){event.preventDefault();interact();}
- });
- minimize.addEventListener('click',function(){
-  const minimized=root.classList.toggle('is-minimized');
-  minimize.textContent=minimized?'+':'−';
-  minimize.setAttribute('aria-label',minimized?'إظهار الشخصية':'تصغير الشخصية');
-  minimize.title=minimized?'إظهار':'تصغير';
-  character.setAttribute('aria-label',minimized?'إظهار شخصية أوشي':'المس الشخصية للتفاعل');
-  if(minimized){clearTimeout(resetTimer);speech.classList.remove('show');}
- });
- heartTimer=setInterval(function(){if(!root.classList.contains('is-minimized'))hearts(2);},3400);
- hearts(2);
+ button.addEventListener('pointerdown',e=>{if(e.button!==undefined&&e.button!==0)return;e.preventDefault();interact()});
+ button.addEventListener('click',interact);
+ hide.addEventListener('click',()=>{hidden=true;root.classList.add('is-hidden');clearTimeout(gestureTimer);cancelAnimationFrame(raf)});
+ window.addEventListener('resize',()=>{x=Math.min(x,width());root.style.left=x+'px'});
+ walk();raf=requestAnimationFrame(tick);
 })();
 </script>
 </body></html>
