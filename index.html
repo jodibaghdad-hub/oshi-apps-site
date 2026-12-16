@@ -535,7 +535,7 @@ body.light-mode #love-meter .tasbeeh-progress{background:#e9e0f5}
 #oshi-mascot.is-dancing .head-group{animation:oshi-head-bob .35s ease-in-out infinite alternate}
 #oshi-mascot.is-waving .arm-right{animation:oshi-wave .28s ease-in-out 5}
 #oshi-mascot.is-kissing .arm-right{transform:rotate(-48deg) translate(-2px,-2px)}
-#oshi-mascot.is-laughing .face-laugh,#oshi-mascot.is-grumpy .face-grumpy{opacity:1}
+#oshi-mascot.is-laughing .face-laugh,#oshi-mascot.is-grumpy .face-grumpy{opacity:1}\n#oshi-mascot.is-laughing .face-normal,#oshi-mascot.is-grumpy .face-normal{opacity:0}
 #oshi-mascot.is-laughing .mouth-normal,#oshi-mascot.is-grumpy .mouth-normal{opacity:0}
 #oshi-mascot.is-grumpy .arms-cross{opacity:1}
 #oshi-mascot.is-grumpy .arm-left,#oshi-mascot.is-grumpy .arm-right{opacity:0}
@@ -1002,7 +1002,7 @@ body.light-mode #love-meter .tasbeeh-progress{background:#e9e0f5}
    if(x>=max){x=max;direction=-1}
    if(x<=0){x=0;direction=1}
    root.style.left=x+'px';
-   root.style.transform=direction<0?'scaleX(-1)':'scaleX(1)';
+   button.style.transform=direction<0?'scaleX(-1)':'scaleX(1)';
    if(now>=nextGesture)gesture();
   }
   raf=requestAnimationFrame(tick);
@@ -1016,7 +1016,7 @@ body.light-mode #love-meter .tasbeeh-progress{background:#e9e0f5}
   setTimeout(()=>{if(!hidden){walk();nextGesture=performance.now()+3500}},2100);
  }
  button.addEventListener('pointerdown',e=>{if(e.button!==undefined&&e.button!==0)return;e.preventDefault();interact()});
- button.addEventListener('click',interact);
+ button.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();interact()}});
  hide.addEventListener('click',()=>{hidden=true;root.classList.add('is-hidden');clearTimeout(gestureTimer);cancelAnimationFrame(raf)});
  window.addEventListener('resize',()=>{x=Math.min(x,width());root.style.left=x+'px'});
  walk();raf=requestAnimationFrame(tick);
