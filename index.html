@@ -34,6 +34,47 @@ h1{font-size:clamp(40px,6vw,68px);line-height:1.2;letter-spacing:-1.5px;margin:1
 .about{border-top:1px solid #ffffff12;padding:54px 0 65px;display:flex;justify-content:space-between;gap:35px;align-items:center}.about h2{font-size:23px;margin:0 0 7px}.about p{color:var(--muted);margin:0;max-width:650px;font-size:14px}.about-mark{font-size:12px;color:var(--mint);white-space:nowrap;letter-spacing:1px}
 footer{border-top:1px solid #ffffff12;padding:22px 0;color:#81938e;font-size:12px;display:flex;justify-content:space-between;gap:15px}
 @media(max-width:720px){nav{gap:14px;font-size:12px}.hero{grid-template-columns:1fr;padding:60px 0 48px;gap:12px}.hero-art{min-height:220px}.orb{width:185px;height:185px}.orb strong{font-size:72px}.f1{right:8%}.f2{left:8%}.grid{grid-template-columns:1fr}.section{padding-bottom:55px}.section-head{display:block}.about{display:block}.about-mark{display:block;margin-top:18px}footer{display:block}footer span{display:block;margin-top:5px}}
+
+/* Oshi aNote visual identity */
+:root{
+ color-scheme:light;
+ --bg:#f6f3f9;--panel:#ffffff;--panel2:#fbf9fd;
+ --text:#29213a;--muted:#847b91;--mint:#735096;
+ --line:#e8e0ef;--gold:#a78cc3;
+}
+body{
+ background:radial-gradient(ellipse at 90% 0%,#eee5f7 0,transparent 38%),linear-gradient(180deg,#f8f5fb,#f3eff7);
+ color:var(--text);
+}
+header{border-bottom-color:#e8e0ef;background:transparent}
+.brand-mark{background:linear-gradient(145deg,#a78cc3,#624184);color:#fff;box-shadow:0 8px 25px #62418433}
+.brand span:last-child{color:#735096}
+nav{color:#847b91}nav a:hover{color:#624184}
+.eyebrow{color:#735096}.eyebrow:before{background:#735096}
+h1 em{color:#735096}
+.hero-art .orb{
+ background:radial-gradient(circle at 35% 30%,#eee5f7,#a78cc3 46%,#624184 78%);
+ box-shadow:0 0 90px #73509630;
+}
+.orb strong{color:#fff}
+.float{background:#fff;border:1px solid #e8e0ef;color:#514263;box-shadow:0 14px 35px #49365a18}
+.app{
+ background:linear-gradient(145deg,#fff,#f7f3fa);
+ border:1px solid #e8e0ef;
+ box-shadow:0 13px 34px rgba(57,38,76,.065);
+}
+.app:hover{border-color:#a78cc3;box-shadow:0 16px 38px #62418418}
+.app:after{background:#7350960b}
+.app-icon{background:linear-gradient(145deg,#eee5f7,#a78cc3);color:#4b3566}
+.status{color:#624184;border-color:#73509644;background:#73509611}
+.status.soon{color:#735096;border-color:#a78cc344;background:#a78cc311}
+.app-action{color:#624184}
+.app-action.disabled{color:#93899d}
+.note{color:#93899d}
+.about{border-top-color:#e8e0ef}
+.about-mark{color:#735096}
+footer{border-top-color:#e8e0ef;color:#93899d}
+
 </style>
 </head>
 <body>
