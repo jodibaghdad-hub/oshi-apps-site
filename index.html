@@ -312,10 +312,205 @@ footer{border-top-color:rgba(126,91,163,.14);color:#91869c;padding:20px 0}
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 
+
+/* ===== Oshi Apps: Obsidian & Electric Lavender / Bento edition ===== */
+:root{
+ color-scheme:dark;
+ --bg:#0B0A14;--panel:rgba(24,21,39,.78);--panel2:#171426;
+ --text:#F8FAFC;--muted:#CBD5E1;--mint:#A78BFA;--line:rgba(167,139,250,.22);
+ --electric:#8B5CF6;--lavender:#A78BFA;--deep:#0B0A14;
+}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{
+ background:
+  radial-gradient(ellipse at 15% 8%,rgba(139,92,246,.19),transparent 34%),
+  radial-gradient(ellipse at 88% 22%,rgba(167,139,250,.14),transparent 32%),
+  radial-gradient(ellipse at 52% 72%,rgba(91,54,153,.10),transparent 42%),
+  #0B0A14;
+ color:#F8FAFC;transition:background .35s,color .35s
+}
+.wrap{width:min(1160px,calc(100% - 42px))}
+header.wrap{
+ position:sticky;top:12px;z-index:100;height:66px;margin:12px auto 0;padding:0 18px;
+ display:flex;gap:22px;align-items:center;justify-content:space-between;
+ border:1px solid rgba(196,181,253,.18);border-radius:19px;
+ background:rgba(18,15,30,.72);
+ -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+ box-shadow:0 12px 38px rgba(0,0,0,.22)
+}
+.brand{font-size:19px;color:#fff;gap:10px;white-space:nowrap}
+.brand-mark{width:39px;height:39px;border-radius:13px;background:linear-gradient(145deg,#C4B5FD,#7C3AED);color:#160d2b;box-shadow:0 0 24px #8B5CF644}
+.brand span:last-child{color:#fff}.brand span:last-child span{color:#A78BFA}
+nav{margin-inline-start:auto;gap:26px;color:#CBD5E1;font-size:13px;font-weight:700}
+nav a:hover{color:#C4B5FD}
+.theme-toggle{
+ flex:0 0 39px;width:39px;height:39px;border:1px solid rgba(196,181,253,.25);
+ border-radius:13px;background:rgba(139,92,246,.12);color:#fff;
+ display:grid;place-items:center;font:inherit;font-size:17px;cursor:pointer;
+ transition:transform .2s,background .2s,border-color .2s
+}
+.theme-toggle:hover{transform:translateY(-2px);background:rgba(139,92,246,.24);border-color:#A78BFA}
+.hero{
+ position:relative;padding:34px 0 28px;display:grid;
+ grid-template-columns:minmax(0,1.35fr) minmax(280px,.9fr);
+ grid-template-rows:auto auto;gap:16px;align-items:stretch;animation:oshi-fade-up .7s both
+}
+.hero:before{content:"";position:absolute;z-index:-1;inset:-20px -8%;background:radial-gradient(ellipse at 22% 22%,rgba(139,92,246,.15),transparent 56%);pointer-events:none}
+.hero-welcome,.note-preview,.hero-side{
+ position:relative;overflow:hidden;border:1px solid rgba(196,181,253,.18);
+ border-radius:27px;background:linear-gradient(145deg,rgba(32,27,51,.91),rgba(19,16,32,.88));
+ box-shadow:0 22px 65px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.045)
+}
+.hero-welcome{grid-row:span 2;min-height:340px;padding:clamp(27px,4vw,48px);display:flex;flex-direction:column;justify-content:center}
+.hero-welcome:after{content:"";position:absolute;width:390px;height:390px;left:-150px;bottom:-235px;border-radius:50%;background:radial-gradient(circle,rgba(139,92,246,.25),transparent 68%);pointer-events:none}
+.eyebrow{color:#C4B5FD;font-size:11px;letter-spacing:1.2px}
+.eyebrow:before{background:#8B5CF6}
+h1{margin:18px 0 15px;font-size:clamp(37px,5vw,61px);line-height:1.25;letter-spacing:-1.4px;color:#F8FAFC}
+h1 em{font-style:normal;background:linear-gradient(95deg,#C4B5FD,#8B5CF6 70%,#E9D5FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:590px;margin:0;color:#CBD5E1;font-size:15px;line-height:2}
+.hero-cta{align-self:flex-start;margin-top:23px;padding:11px 18px;border-radius:13px;background:linear-gradient(105deg,#8B5CF6,#6D28D9);color:#fff;font-weight:800;font-size:13px;box-shadow:0 9px 28px #7C3AED44;transition:transform .2s,box-shadow .2s}
+.hero-cta:hover{transform:translateY(-3px);box-shadow:0 14px 35px #7C3AED66}
+.hero-cta span{margin-right:10px}
+.hero-meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:24px;color:#AFA5C4;font-size:11px}
+.hero-meta span{display:flex;align-items:center;gap:7px}.hero-meta i{width:6px;height:6px;border-radius:50%;background:#A78BFA;box-shadow:0 0 10px #A78BFA}
+.note-preview{
+ min-height:250px;padding:17px 18px;cursor:pointer;transform-style:preserve-3d;
+ transition:transform .16s ease,border-color .2s,box-shadow .2s;
+ background:linear-gradient(145deg,rgba(38,31,59,.96),rgba(20,17,34,.96))
+}
+.note-preview:hover,.note-preview:focus-visible{border-color:rgba(167,139,250,.65);box-shadow:0 24px 70px rgba(93,53,155,.24),0 0 35px rgba(139,92,246,.13);outline:none}
+.preview-top{display:flex;align-items:center;gap:5px;padding-bottom:13px;border-bottom:1px solid rgba(196,181,253,.13)}
+.preview-dot{width:6px;height:6px;border-radius:50%;background:#8B5CF6}.preview-dot:nth-child(2){background:#A78BFA}.preview-dot:nth-child(3){background:#C4B5FD}
+.preview-label{margin-inline-start:auto;color:#E9D5FF;font-size:10px;font-weight:800;letter-spacing:.5px}.preview-label b{color:#A78BFA;margin-right:5px}
+.preview-paper{position:relative;margin:14px auto 0;width:86%;padding:14px 16px;border-radius:13px;background:linear-gradient(135deg,#FCFAFF,#F0EAFB);color:#30234A;box-shadow:0 10px 25px #0003;transform:translateZ(18px)}
+.preview-date{font-size:9px;color:#8A7B9F}.preview-title{margin:6px 0 11px;font-size:19px;font-weight:900;color:#35234f}
+.preview-line{height:5px;width:78%;margin:7px 0;border-radius:8px;background:#DCD1EB}.preview-line.long{width:94%}.preview-line.medium{width:61%}.preview-line.short{width:45%;margin:0}
+.preview-highlight{display:flex;align-items:center;gap:8px;margin-top:12px;padding:8px 10px;border-radius:8px;background:#EDE3F9;color:#68439A;font-size:10px;font-weight:800}
+.preview-highlight span{color:#8B5CF6}.preview-check{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:10px;color:#7C3AED}
+.preview-check>span:first-child{width:13px;height:13px;border-radius:4px;background:#8B5CF6;color:#fff;text-align:center;line-height:13px;font-size:9px}
+.preview-footer{display:flex;justify-content:space-between;margin:11px 7px 0;color:#C4B5FD;font-size:10px}
+.preview-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(250px circle at var(--spot-x,50%) var(--spot-y,50%),rgba(167,139,250,.19),transparent 70%)}
+.hero-side{min-height:74px;padding:16px 19px;display:flex;align-items:center;gap:14px;background:linear-gradient(110deg,rgba(57,39,88,.85),rgba(25,20,43,.92))}
+.side-orbit{width:38px;height:38px;flex:0 0 38px;border-radius:13px;display:grid;place-items:center;background:#8B5CF626;color:#C4B5FD;font-size:22px}
+.hero-side strong{font-size:13px;line-height:1.5;color:#F5F3FF}.hero-side small{margin-inline-start:auto;color:#AFA5C4;font-size:9px;white-space:nowrap}
+.section{padding:15px 0 64px}
+.section-head{margin-bottom:20px}.section-head h2{font-size:27px;color:#F8FAFC}.section-head p{color:#CBD5E1}
+#love-meter.section{padding:0 0 36px}
+#love-meter .love-launch-wrap{
+ width:max-content;max-width:100%;margin:0 auto;padding:8px;gap:8px;
+ border:1px solid rgba(196,181,253,.2);border-radius:999px;
+ background:rgba(24,20,39,.74);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+ box-shadow:0 0 32px rgba(139,92,246,.12),0 15px 45px rgba(0,0,0,.2)
+}
+#love-meter .love-launch,#love-meter .age-launch,#love-meter .tasbeeh-launch{
+ min-height:43px;padding:9px 19px;border:1px solid rgba(167,139,250,.12);border-radius:999px;
+ background:rgba(139,92,246,.08);color:#EDE9FE;font:inherit;font-size:13px;font-weight:800;
+ box-shadow:none;white-space:nowrap;transition:all .2s
+}
+#love-meter .love-launch:hover,#love-meter .age-launch:hover,#love-meter .tasbeeh-launch:hover{
+ border-color:#A78BFA;background:rgba(139,92,246,.2);box-shadow:0 0 20px rgba(139,92,246,.28);transform:translateY(-2px)
+}
+.app{
+ position:relative;border:1px solid rgba(167,139,250,.25);border-radius:25px;padding:29px;
+ background:linear-gradient(145deg,rgba(31,26,49,.92),rgba(18,16,30,.94));
+ box-shadow:0 22px 65px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.04);
+ transition:transform .22s,border-color .22s,box-shadow .22s
+}
+.app:hover{border-color:#A78BFA;box-shadow:0 25px 70px rgba(85,48,143,.24),0 0 35px rgba(139,92,246,.12)}
+.app-icon{background:linear-gradient(145deg,#C4B5FD,#7C3AED);color:#1B1030;box-shadow:0 10px 26px #8B5CF633}
+.status{color:#DDD6FE;background:rgba(139,92,246,.16);border-color:rgba(167,139,250,.38)}
+.app h3{color:#fff;font-size:24px}.app p{color:#CBD5E1;line-height:2}
+.app-action{position:relative;overflow:hidden;color:#fff;background:linear-gradient(105deg,#8B5CF6,#6D28D9);box-shadow:0 10px 27px #7C3AED44;padding:12px 20px;border-radius:13px}
+.app-action:after{content:"";position:absolute;top:-80%;left:-35%;width:28%;height:260%;transform:rotate(25deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.38),transparent);transition:left .6s}
+.app-action:hover:after{left:125%}
+.note{color:#CBD5E1}
+.about{border-top-color:rgba(167,139,250,.18)}
+.about h2{color:#F8FAFC}.about p{color:#CBD5E1}.about-mark{color:#C4B5FD;font-weight:800}
+footer{border-top-color:rgba(167,139,250,.18);color:#CBD5E1}
+#love-meter .love-panel,#love-meter .age-panel,#love-meter .tasbeeh-panel{background:rgba(5,4,12,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+#love-meter .love-card,#love-meter .age-card,#love-meter .tasbeeh-card{
+ border:1px solid rgba(196,181,253,.32);
+ background:linear-gradient(145deg,#211a34,#151122);color:#F8FAFC;
+ box-shadow:0 30px 100px rgba(0,0,0,.55),0 0 40px rgba(139,92,246,.15)
+}
+#love-meter .love-card h2,#love-meter .age-card h2,#love-meter .tasbeeh-card h2{color:#F8FAFC}
+#love-meter .love-kicker,#love-meter .tasbeeh-kicker{color:#C4B5FD}
+#love-meter .love-intro,#love-meter .age-card label,#love-meter label,#love-meter .tasbeeh-label{color:#CBD5E1}
+#love-meter input{background:#100d1b;border-color:#59466f;color:#F8FAFC}
+#love-meter .age-card input{background:#100d1b;border-color:#59466f;color:#F8FAFC}
+#love-meter .love-close,#love-meter .age-close,#love-meter .tasbeeh-close{background:#302344;border-color:#6d5490;color:#E9D5FF}
+#love-meter .love-result{color:#F8FAFC}
+#love-meter .love-percent,#love-meter .tasbeeh-count{color:#C4B5FD}
+#love-meter .love-message,#love-meter .age-result,#love-meter .tasbeeh-stats{color:#E9D5FF}
+#love-meter .love-note,#love-meter .tasbeeh-hint{color:#B8ADC9}
+#love-meter .age-result{border-top-color:#514064}
+#love-meter .age-reset,#love-meter .tasbeeh-goals button,#love-meter .tasbeeh-reset{background:#302344;color:#E9D5FF;border-color:#624b80}
+#love-meter .tasbeeh-progress{background:#382b4d}
+#love-meter .tasbeeh-progress span{background:linear-gradient(90deg,#C4B5FD,#8B5CF6)}
+#love-meter .tasbeeh-goals button.active{background:linear-gradient(120deg,#8B5CF6,#6D28D9);color:white}
+#love-meter .tasbeeh-count-button{background:linear-gradient(120deg,#8B5CF6,#6D28D9);color:white}
+#love-meter .love-reset{background:#302344;color:#E9D5FF}
+@media(max-width:760px){
+ .wrap{width:calc(100% - 30px)}
+ header.wrap{top:7px;margin-top:7px;height:61px;padding:0 12px;gap:10px}
+ .brand{font-size:16px}.brand-mark{width:35px;height:35px}
+ nav{gap:13px;font-size:11px}
+ .theme-toggle{width:35px;height:35px;flex-basis:35px}
+ .hero{padding:23px 0 20px;grid-template-columns:1fr;grid-template-rows:auto;gap:11px}
+ .hero-welcome{grid-row:auto;min-height:0;padding:27px 23px}
+ h1{font-size:clamp(34px,9vw,48px)}
+ .hero p{font-size:13px}
+ .note-preview{min-height:225px}
+ .preview-paper{width:90%}
+ .hero-side{min-height:67px}.hero-side small{font-size:8px}
+ .section{padding-bottom:46px}
+ #love-meter .love-launch-wrap{width:100%;justify-content:center;gap:4px;padding:6px}
+ #love-meter .love-launch,#love-meter .age-launch,#love-meter .tasbeeh-launch{padding:9px 11px;font-size:12px}
+ .app{padding:22px}
+}
+@media(max-width:370px){
+ nav{gap:8px;font-size:10px}.brand{font-size:14px}
+ #love-meter .love-launch,#love-meter .age-launch,#love-meter .tasbeeh-launch{padding:8px;font-size:11px}
+ .hero-side small{display:none}
+}
+body.light-mode{
+ color-scheme:light;--bg:#FAF9FF;--text:#1E1B4B;--muted:#37305f;
+ background:
+  radial-gradient(ellipse at 12% 8%,rgba(196,181,253,.34),transparent 36%),
+  radial-gradient(ellipse at 88% 22%,rgba(167,139,250,.22),transparent 34%),
+  #FAF9FF;color:#1E1B4B
+}
+body.light-mode header.wrap{background:rgba(255,255,255,.78);border-color:rgba(109,40,217,.17);box-shadow:0 12px 38px rgba(54,34,88,.09)}
+body.light-mode .brand,body.light-mode .brand span:last-child{color:#1E1B4B}
+body.light-mode nav{color:#37305f}
+body.light-mode .theme-toggle{background:#F0EAFE;color:#4C1D95;border-color:#D8C8F5}
+body.light-mode .hero-welcome,body.light-mode .note-preview,body.light-mode .hero-side,body.light-mode .app{
+ background:linear-gradient(145deg,rgba(255,255,255,.97),rgba(246,242,255,.94));
+ border-color:rgba(109,40,217,.18);box-shadow:0 18px 50px rgba(54,34,88,.09),inset 0 1px 0 #fff
+}
+body.light-mode h1,body.light-mode .section-head h2,body.light-mode .app h3,body.light-mode .about h2{color:#1E1B4B}
+body.light-mode .hero p,body.light-mode .app p,body.light-mode .section-head p,body.light-mode .about p,body.light-mode .note,body.light-mode footer{color:#37305f}
+body.light-mode .hero-meta,body.light-mode .hero-side small{color:#625780}
+body.light-mode .hero-side strong{color:#302052}
+body.light-mode #love-meter .love-launch-wrap{background:rgba(255,255,255,.82);border-color:#ded2f2;box-shadow:0 12px 32px rgba(54,34,88,.09)}
+body.light-mode #love-meter .love-launch,body.light-mode #love-meter .age-launch,body.light-mode #love-meter .tasbeeh-launch{color:#4C1D95;background:#F5F0FF;border-color:#e4d8f6}
+body.light-mode #love-meter .love-panel,body.light-mode #love-meter .age-panel,body.light-mode #love-meter .tasbeeh-panel{background:rgba(30,20,48,.32)}
+body.light-mode #love-meter .love-card,body.light-mode #love-meter .age-card,body.light-mode #love-meter .tasbeeh-card{background:linear-gradient(145deg,#fff,#F6F1FF);color:#1E1B4B;border-color:#ddd0f1;box-shadow:0 28px 90px rgba(37,22,54,.2)}
+body.light-mode #love-meter .love-card h2,body.light-mode #love-meter .age-card h2,body.light-mode #love-meter .tasbeeh-card h2{color:#1E1B4B}
+body.light-mode #love-meter .love-intro,body.light-mode #love-meter .age-card label,body.light-mode #love-meter label,body.light-mode #love-meter .tasbeeh-label{color:#37305f}
+body.light-mode #love-meter input,body.light-mode #love-meter .age-card input{background:#fff;color:#1E1B4B;border-color:#d8c8ed}
+body.light-mode #love-meter .love-close,body.light-mode #love-meter .age-close,body.light-mode #love-meter .tasbeeh-close{background:#F0EAFE;color:#4C1D95;border-color:#ded2f2}
+body.light-mode #love-meter .love-message,body.light-mode #love-meter .age-result,body.light-mode #love-meter .tasbeeh-stats{color:#37305f}
+body.light-mode #love-meter .love-note,body.light-mode #love-meter .tasbeeh-hint{color:#625780}
+body.light-mode #love-meter .age-result{border-top-color:#e3d8f0}
+body.light-mode #love-meter .age-reset,body.light-mode #love-meter .tasbeeh-goals button,body.light-mode #love-meter .tasbeeh-reset{background:#F0EAFE;color:#4C1D95;border-color:#ded2f2}
+body.light-mode #love-meter .tasbeeh-progress{background:#e9e0f5}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
 </style>
 </head>
 <body>
-<header class="wrap"><a class="brand" href="#" aria-label="Oshi Apps"><span class="brand-mark">O</span><span>OSHI <span>APPS</span></span></a><nav><a href="#apps">التطبيقات</a><a href="#about">عن أوشي</a></nav></header>
+<header class="wrap"><a class="brand" href="#" aria-label="Oshi Apps"><span class="brand-mark">O</span><span>OSHI <span>APPS</span></span></a><nav><a href="#apps">التطبيقات</a><a href="#about">عن أوشي</a></nav><button class="theme-toggle" id="theme-toggle" type="button" aria-label="التبديل إلى الوضع النهاري" title="تبديل المظهر"><span class="theme-icon" aria-hidden="true">☀️</span></button></header>
 <main>
 <section class="section wrap" id="love-meter" aria-labelledby="love-meter-title">
   <div class="love-launch-wrap">
@@ -407,7 +602,29 @@ footer{border-top-color:rgba(126,91,163,.14);color:#91869c;padding:20px 0}
 
 
 
-<section class="hero wrap"><div><span class="eyebrow">مساحة المنتجات الرقمية</span><h1>أفكارك بمكان واحد.<br><em>مع Oshi aNote.</em></h1><p>مرحباً بك في Oshi Apps؛ الموقع الرسمي لتطبيق أوشي نوت، دفتر ملاحظات مصمم لتسهيل تدوين أفكارك وتنظيمها بتجربة واضحة وعملية.</p></div><div class="hero-art" aria-hidden="true"><div class="orb"><strong>O.</strong></div><span class="float f1">مصممة ببساطة</span><span class="float f2">تجربة عملية · دائماً تتطور</span></div></section>
+<section class="hero wrap" id="home">
+ <div class="hero-welcome">
+  <span class="eyebrow">مساحة المنتجات الرقمية</span>
+  <h1>أفكارك بمكان واحد<br><em>مع Oshi aNote</em></h1>
+  <p>مرحباً بك في Oshi Apps؛ الموقع الرسمي لتطبيق أوشي نوت، دفتر ملاحظات مصمم لتسهيل تدوين أفكارك وتنظيمها بتجربة واضحة وعملية.</p>
+  <a class="hero-cta" href="#apps">اكتشف التطبيق <span>←</span></a>
+  <div class="hero-meta"><span><i></i> تجربة عربية</span><span><i></i> تدوين وتنظيم</span></div>
+ </div>
+ <div class="note-preview" id="note-preview" tabindex="0" aria-label="معاينة تفاعلية لواجهة ملاحظة في Oshi aNote">
+  <div class="preview-top"><span class="preview-dot"></span><span class="preview-dot"></span><span class="preview-dot"></span><span class="preview-label">Oshi aNote <b>✦</b></span></div>
+  <div class="preview-paper">
+   <div class="preview-date">ملاحظاتي · اليوم</div>
+   <div class="preview-title">مساحة لأفكارك</div>
+   <div class="preview-line long"></div><div class="preview-line"></div><div class="preview-line medium"></div>
+   <div class="preview-highlight"><span>✦</span> فكرة تستحق أن تبقى</div>
+   <div class="preview-check"><span>✓</span><span class="preview-line short"></span></div>
+   <div class="preview-check"><span>✓</span><span class="preview-line medium"></span></div>
+  </div>
+  <div class="preview-footer"><span>✎ ملاحظة جديدة</span><span>•••</span></div>
+  <div class="preview-glow"></div>
+ </div>
+ <div class="hero-side"><span class="side-orbit">✳</span><strong>رتّب أفكارك<br>بأسلوبك.</strong><small>Oshi Apps · Omar Hassan</small></div>
+</section>
 
 <section class="section wrap" id="apps"><div class="section-head"><div><span class="eyebrow">اكتشف منتجاتنا</span><h2>تطبيق أوشي نوت</h2><p>التطبيق المتاح على الموقع حالياً.</p></div></div>
 <div class="grid">
@@ -629,6 +846,36 @@ footer{border-top-color:rgba(126,91,163,.14);color:#91869c;padding:20px 0}
     if(launch)launch.setAttribute('aria-expanded','false');
    }
   });
+ });
+})();
+</script>
+
+<script>
+/* Obsidian theme switch, preview spotlight/tilt, and Bento tool placement. */
+(function(){
+ const body=document.body,button=document.getElementById('theme-toggle'),icon=button&&button.querySelector('.theme-icon');
+ const key='oshi-apps-theme-v1';
+ function setTheme(mode){
+  const light=mode==='light';body.classList.toggle('light-mode',light);
+  if(icon)icon.textContent=light?'🌙':'☀️';
+  if(button){button.setAttribute('aria-label',light?'التبديل إلى الوضع الليلي':'التبديل إلى الوضع النهاري');button.title=light?'الوضع الليلي':'الوضع النهاري'}
+  try{localStorage.setItem(key,mode)}catch(e){}
+ }
+ let saved='dark';try{saved=localStorage.getItem(key)||'dark'}catch(e){}
+ setTheme(saved);
+ if(button)button.addEventListener('click',()=>setTheme(body.classList.contains('light-mode')?'dark':'light'));
+ const hero=document.querySelector('.hero'),tools=document.getElementById('love-meter');
+ if(hero&&tools)hero.insertAdjacentElement('afterend',tools);
+ const preview=document.getElementById('note-preview');
+ if(preview){
+  const move=(x,y)=>{const r=preview.getBoundingClientRect();const px=(x-r.left)/r.width,py=(y-r.top)/r.height;preview.style.setProperty('--spot-x',(px*100)+'%');preview.style.setProperty('--spot-y',(py*100)+'%');const rx=(.5-py)*5,ry=(px-.5)*7;preview.style.transform='perspective(850px) rotateX('+rx+'deg) rotateY('+ry+'deg) translateY(-2px)'};
+  preview.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;move(e.clientX,e.clientY)});
+  preview.addEventListener('pointerleave',()=>{preview.style.transform='';preview.style.setProperty('--spot-x','50%');preview.style.setProperty('--spot-y','50%')});
+  preview.addEventListener('touchmove',e=>{const t=e.touches[0];if(t)move(t.clientX,t.clientY)},{passive:true});
+  preview.addEventListener('touchend',()=>{preview.style.transform=''},{passive:true});
+ }
+ document.querySelectorAll('.app').forEach(card=>{
+  card.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=card.getBoundingClientRect();card.style.setProperty('--card-x',((e.clientX-r.left)/r.width*100)+'%');card.style.setProperty('--card-y',((e.clientY-r.top)/r.height*100)+'%')});
  });
 })();
 </script>
