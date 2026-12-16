@@ -77,26 +77,32 @@ footer{border-top-color:#e8e0ef;color:#93899d}
 
 
 /* Oshi Apps — Love Meter (isolated addition) */
-#love-meter{padding:8px 0 76px}
-#love-meter .love-card{max-width:720px;margin:0 auto;padding:clamp(22px,4vw,34px);border:1px solid #e5d9f0;border-radius:26px;background:linear-gradient(135deg,#fff 0%,#f7f0fc 55%,#eee4f8 100%);box-shadow:0 18px 48px rgba(85,55,115,.10);text-align:center}
-#love-meter .love-kicker{color:#8b68ad;font-size:12px;font-weight:800;letter-spacing:.4px}
-#love-meter h2{margin:8px 0 6px;font-size:clamp(24px,4vw,30px);color:#4d3567}
-#love-meter .love-intro{margin:0 auto 22px;color:#82748f;font-size:14px}
-#love-meter .love-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:right}
-#love-meter label{display:block;margin-bottom:6px;color:#655276;font-size:13px;font-weight:700}
-#love-meter input{width:100%;min-width:0;padding:13px 14px;border:1px solid #dfd2eb;border-radius:14px;background:#fff;color:#342541;font:inherit;outline:none}
+#love-meter{padding:4px 0 48px}
+#love-meter .love-card{max-width:620px;margin:0 auto;padding:18px clamp(16px,3vw,24px);border:1px solid #e5d9f0;border-radius:22px;background:linear-gradient(135deg,#fff 0%,#f7f0fc 55%,#eee4f8 100%);box-shadow:0 14px 34px rgba(85,55,115,.09);text-align:center}
+#love-meter .love-kicker{color:#8b68ad;font-size:11px;font-weight:800;letter-spacing:.4px}
+#love-meter h2{margin:4px 0;font-size:clamp(21px,3.5vw,26px);color:#4d3567}
+#love-meter .love-intro{margin:0 auto 13px;color:#82748f;font-size:13px}
+#love-meter .love-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:right}
+#love-meter label{display:block;margin-bottom:4px;color:#655276;font-size:12px;font-weight:700}
+#love-meter input{width:100%;min-width:0;padding:9px 12px;border:1px solid #dfd2eb;border-radius:12px;background:#fff;color:#342541;font:inherit;font-size:13px;outline:none}
 #love-meter input:focus{border-color:#9068b6;box-shadow:0 0 0 3px #9068b61c}
-#love-meter .love-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px}
-#love-meter button{border:0;border-radius:13px;padding:11px 22px;font:inherit;font-weight:800;cursor:pointer;transition:transform .15s,filter .15s}
+#love-meter .love-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+#love-meter button{border:0;border-radius:12px;padding:9px 18px;font:inherit;font-size:13px;font-weight:800;cursor:pointer;transition:transform .15s,filter .15s}
 #love-meter button:hover{transform:translateY(-1px);filter:brightness(1.04)}
-#love-meter .love-calc{background:linear-gradient(135deg,#8b62b4,#624184);color:#fff;box-shadow:0 8px 20px #62418430}
+#love-meter .love-calc{background:linear-gradient(135deg,#8b62b4,#624184);color:#fff;box-shadow:0 7px 16px #62418425}
 #love-meter .love-reset{background:#eee5f7;color:#624184}
-#love-meter .love-result{margin-top:22px;padding:18px 12px 8px;border-top:1px solid #e8def0}
-#love-meter .love-percent{font-size:clamp(42px,9vw,58px);line-height:1.2;font-weight:900;color:#704b96}
-#love-meter .love-message{margin:6px 0;color:#5c476f;font-weight:800}
-#love-meter .love-note{margin:8px 0 0;color:#9689a2;font-size:11px}
-#love-meter .love-error{margin:12px 0 0;color:#a33e69;font-size:13px}
-@media(max-width:520px){#love-meter .love-fields{grid-template-columns:1fr}#love-meter .love-card{border-radius:20px}}
+#love-meter .love-result{margin-top:14px;padding:12px 8px 2px;border-top:1px solid #e8def0;display:flex;align-items:center;justify-content:center;gap:15px}
+#love-meter .love-heart{width:clamp(82px,17vw,112px);height:auto;flex:0 0 auto;overflow:visible}
+#love-meter .love-water{transition:transform 1.15s cubic-bezier(.2,.75,.25,1)}
+#love-meter .love-wave{animation:love-wave-drift 3.2s linear infinite}
+#love-meter .love-wave.back{animation-duration:4.4s;animation-direction:reverse;opacity:.55}
+@keyframes love-wave-drift{from{transform:translateX(0)}to{transform:translateX(-120px)}}
+#love-meter .love-result-copy{min-width:0;text-align:center}
+#love-meter .love-percent{font-size:clamp(34px,7vw,48px);line-height:1.05;font-weight:900;color:#704b96}
+#love-meter .love-message{margin:5px 0;color:#5c476f;font-size:13px;font-weight:800}
+#love-meter .love-note{margin:7px 0 0;color:#9689a2;font-size:10px}
+#love-meter .love-error{margin:9px 0 0;color:#a33e69;font-size:12px}
+@media(max-width:520px){#love-meter .love-fields{grid-template-columns:1fr}#love-meter .love-card{border-radius:18px;padding:16px 14px}#love-meter .love-result{gap:10px}#love-meter .love-heart{width:82px}}
 
 </style>
 </head>
@@ -123,9 +129,26 @@ footer{border-top-color:#e8e0ef;color:#93899d}
       <button class="love-reset" id="love-reset" type="button">إعادة</button>
     </div>
     <div class="love-result" id="love-result" aria-live="polite" hidden>
-      <div class="love-percent" id="love-percent">—%</div>
-      <p class="love-message" id="love-message"></p>
-      <p class="love-note">هذه نتيجة ترفيهية عشوائية الطابع، وليست مقياساً حقيقياً للمشاعر أو التوافق.</p>
+      <svg class="love-heart" viewBox="0 0 120 110" role="img" aria-label="قلب يمتلئ بالماء البنفسجي حسب النسبة">
+        <defs>
+          <clipPath id="love-heart-clip"><path d="M60 103C51 94 8 63 8 34 8 15 21 5 38 5c10 0 18 6 22 15C64 11 72 5 82 5c17 0 30 10 30 29 0 29-43 60-52 69Z"/></clipPath>
+          <linearGradient id="love-water-gradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9a8ee"/><stop offset=".55" stop-color="#9666c7"/><stop offset="1" stop-color="#70439f"/></linearGradient>
+        </defs>
+        <path d="M60 103C51 94 8 63 8 34 8 15 21 5 38 5c10 0 18 6 22 15C64 11 72 5 82 5c17 0 30 10 30 29 0 29-43 60-52 69Z" fill="#eee5f7" stroke="#a98ac8" stroke-width="2.5"/>
+        <g clip-path="url(#love-heart-clip)">
+          <g class="love-water" id="love-water" transform="translate(0 110)">
+            <rect x="0" y="0" width="120" height="112" fill="url(#love-water-gradient)"/>
+            <path class="love-wave" d="M-120 0Q-90 -7 -60 0T0 0T60 0T120 0T180 0V112H-120Z" fill="#d9c0f4" opacity=".75"/>
+            <path class="love-wave back" d="M-120 3Q-90 -3 -60 3T0 3T60 3T120 3T180 3V112H-120Z" fill="#8052b0" opacity=".65"/>
+          </g>
+        </g>
+        <path d="M60 103C51 94 8 63 8 34 8 15 21 5 38 5c10 0 18 6 22 15C64 11 72 5 82 5c17 0 30 10 30 29 0 29-43 60-52 69Z" fill="none" stroke="#a98ac8" stroke-width="2.5"/>
+      </svg>
+      <div class="love-result-copy">
+        <div class="love-percent" id="love-percent">—%</div>
+        <p class="love-message" id="love-message"></p>
+        <p class="love-note">هذه نتيجة ترفيهية فقط، وليست مقياساً حقيقياً للمشاعر أو التوافق.</p>
+      </div>
     </div>
     <p class="love-error" id="love-error" role="alert" hidden>يرجى كتابة الاسمين أولاً.</p>
   </div>
@@ -146,7 +169,8 @@ footer{border-top-color:#e8e0ef;color:#93899d}
   const percent = document.getElementById('love-percent');
   const message = document.getElementById('love-message');
   const error = document.getElementById('love-error');
-  if(!first || !second || !calculate || !reset || !result || !percent || !message || !error) return;
+  const water = document.getElementById('love-water');
+  if(!first || !second || !calculate || !reset || !result || !percent || !message || !error || !water) return;
   const descriptions = [
     [25, 'بداية لطيفة، وكل شيء يبدأ بالتعارف الجميل 💜'],
     [45, 'مساحة حلوة للود والضحكات ✨'],
@@ -166,6 +190,7 @@ footer{border-top-color:#e8e0ef;color:#93899d}
     percent.textContent = score + '%';
     message.textContent = descriptions.find(item=>score<=item[0])[1];
     result.hidden = false;
+    requestAnimationFrame(()=>{ water.setAttribute('transform','translate(0 ' + (110 - score * 1.1) + ')'); });
   });
   reset.addEventListener('click', function(){
     first.value = '';
@@ -174,6 +199,7 @@ footer{border-top-color:#e8e0ef;color:#93899d}
     error.hidden = true;
     percent.textContent = '—%';
     message.textContent = '';
+    water.setAttribute('transform','translate(0 110)');
     first.focus();
   });
 })();
